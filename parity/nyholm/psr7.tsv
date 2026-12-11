@@ -1,0 +1,158 @@
+# nyholm/psr7 at 26c1581611614447a5ff753a450390a23f3e323e: upstream test	method	status	rust test
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateRequest	pending	
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateResponse	pending	
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateStream	pending	
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateUri	pending	
+tests/Factory/Psr17FactoryTest.php	Psr17FactoryTest::testCreateResponse	ported	crates/psr7/tests/factory/psr17_factory_test.rs::test_create_response
+tests/RequestTest.php	RequestTest::testAddsPortToHeader	ported	crates/psr7/tests/request_test.rs::test_adds_port_to_header
+tests/RequestTest.php	RequestTest::testAddsPortToHeaderAndReplacePreviousPort	ported	crates/psr7/tests/request_test.rs::test_adds_port_to_header_and_replace_previous_port
+tests/RequestTest.php	RequestTest::testAggregatesHeaders	ported	crates/psr7/tests/request_test.rs::test_aggregates_headers
+tests/RequestTest.php	RequestTest::testBuildsRequestTarget	ported	crates/psr7/tests/request_test.rs::test_builds_request_target
+tests/RequestTest.php	RequestTest::testBuildsRequestTargetWithFalseyQuery	ported	crates/psr7/tests/request_test.rs::test_builds_request_target_with_falsey_query
+tests/RequestTest.php	RequestTest::testCanConstructWithBody	ported	crates/psr7/tests/request_test.rs::test_can_construct_with_body
+tests/RequestTest.php	RequestTest::testCanGetHeaderAsCsv	ported	crates/psr7/tests/request_test.rs::test_can_get_header_as_csv
+tests/RequestTest.php	RequestTest::testCanHaveHeaderWithEmptyValue	ported	crates/psr7/tests/request_test.rs::test_can_have_header_with_empty_value
+tests/RequestTest.php	RequestTest::testCannotHaveHeaderWithEmptyName	ported	crates/psr7/tests/request_test.rs::test_cannot_have_header_with_empty_name
+tests/RequestTest.php	RequestTest::testCannotHaveHeaderWithInvalidName	ported	crates/psr7/tests/request_test.rs::test_cannot_have_header_with_invalid_name
+tests/RequestTest.php	RequestTest::testCannotHaveHeaderWithInvalidValue	ported	crates/psr7/tests/request_test.rs::test_cannot_have_header_with_invalid_value
+tests/RequestTest.php	RequestTest::testConstructorDoesNotReadStreamBody	ported	crates/psr7/tests/request_test.rs::test_constructor_does_not_read_stream_body
+tests/RequestTest.php	RequestTest::testConstructorRejectsInvalidMethod	ported	crates/psr7/tests/request_test.rs::test_constructor_rejects_invalid_method
+tests/RequestTest.php	RequestTest::testConstructorRejectsInvalidUriHost	ported	crates/psr7/tests/request_test.rs::test_constructor_rejects_invalid_uri_host
+tests/RequestTest.php	RequestTest::testConstructorRejectsInvalidVersion	ported	crates/psr7/tests/request_test.rs::test_constructor_rejects_invalid_version
+tests/RequestTest.php	RequestTest::testFalseyBody	ported	crates/psr7/tests/request_test.rs::test_falsey_body
+tests/RequestTest.php	RequestTest::testGetRequestTarget	ported	crates/psr7/tests/request_test.rs::test_get_request_target
+tests/RequestTest.php	RequestTest::testHostIsAddedFirst	ported	crates/psr7/tests/request_test.rs::test_host_is_added_first
+tests/RequestTest.php	RequestTest::testHostIsNotOverwrittenWhenPreservingHost	ported	crates/psr7/tests/request_test.rs::test_host_is_not_overwritten_when_preserving_host
+tests/RequestTest.php	RequestTest::testNullBody	ported	crates/psr7/tests/request_test.rs::test_null_body
+tests/RequestTest.php	RequestTest::testOverridesHostWithUri	ported	crates/psr7/tests/request_test.rs::test_overrides_host_with_uri
+tests/RequestTest.php	RequestTest::testRequestTargetDefaultsToSlash	ported	crates/psr7/tests/request_test.rs::test_request_target_defaults_to_slash
+tests/RequestTest.php	RequestTest::testRequestTargetDoesNotAllowSpaces	ported	crates/psr7/tests/request_test.rs::test_request_target_does_not_allow_spaces
+tests/RequestTest.php	RequestTest::testRequestUriMayBeString	ported	crates/psr7/tests/request_test.rs::test_request_uri_may_be_string
+tests/RequestTest.php	RequestTest::testRequestUriMayBeUri	ported	crates/psr7/tests/request_test.rs::test_request_uri_may_be_uri
+tests/RequestTest.php	RequestTest::testSameInstanceWhenSameUri	ported	crates/psr7/tests/request_test.rs::test_same_instance_when_same_uri
+tests/RequestTest.php	RequestTest::testSupportNumericHeaderNames	ported	crates/psr7/tests/request_test.rs::test_support_numeric_header_names
+tests/RequestTest.php	RequestTest::testSupportNumericHeaders	ported	crates/psr7/tests/request_test.rs::test_support_numeric_headers
+tests/RequestTest.php	RequestTest::testUpdateHostFromUri	ported	crates/psr7/tests/request_test.rs::test_update_host_from_uri
+tests/RequestTest.php	RequestTest::testUriHostWithIpv6AndPort	ported	crates/psr7/tests/request_test.rs::test_uri_host_with_ipv6_and_port
+tests/RequestTest.php	RequestTest::testValidMethods	ported	crates/psr7/tests/request_test.rs::test_valid_methods
+tests/RequestTest.php	RequestTest::testValidateRequestUri	ported	crates/psr7/tests/request_test.rs::test_validate_request_uri
+tests/RequestTest.php	RequestTest::testWithInvalidRequestTarget	ported	crates/psr7/tests/request_test.rs::test_with_invalid_request_target
+tests/RequestTest.php	RequestTest::testWithMethodRejectsInvalidMethod	ported	crates/psr7/tests/request_test.rs::test_with_method_rejects_invalid_method
+tests/RequestTest.php	RequestTest::testWithProtocolVersionRejectsInvalidVersion	ported	crates/psr7/tests/request_test.rs::test_with_protocol_version_rejects_invalid_version
+tests/RequestTest.php	RequestTest::testWithRequestTarget	ported	crates/psr7/tests/request_test.rs::test_with_request_target
+tests/RequestTest.php	RequestTest::testWithUri	ported	crates/psr7/tests/request_test.rs::test_with_uri
+tests/RequestTest.php	RequestTest::testWithUriRejectsInvalidHost	ported	crates/psr7/tests/request_test.rs::test_with_uri_rejects_invalid_host
+tests/ResponseTest.php	ResponseTest::testArrayHeaderRejectsTrailingLineFeed	ported	crates/psr7/tests/response_test.rs::test_array_header_rejects_trailing_line_feed
+tests/ResponseTest.php	ResponseTest::testCanConstructWithBody	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_body
+tests/ResponseTest.php	ResponseTest::testCanConstructWithHeaders	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_headers
+tests/ResponseTest.php	ResponseTest::testCanConstructWithHeadersAsArray	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_headers_as_array
+tests/ResponseTest.php	ResponseTest::testCanConstructWithProtocolVersion	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_protocol_version
+tests/ResponseTest.php	ResponseTest::testCanConstructWithReason	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_reason
+tests/ResponseTest.php	ResponseTest::testCanConstructWithStatusCode	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_status_code
+tests/ResponseTest.php	ResponseTest::testCanConstructWithStatusCodeAndEmptyReason	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_status_code_and_empty_reason
+tests/ResponseTest.php	ResponseTest::testCanConstructWithUndefinedStatusCode	ported	crates/psr7/tests/response_test.rs::test_can_construct_with_undefined_status_code
+tests/ResponseTest.php	ResponseTest::testConstructorDoesNotReadStreamBody	ported	crates/psr7/tests/response_test.rs::test_constructor_does_not_read_stream_body
+tests/ResponseTest.php	ResponseTest::testConstructorRejectsInvalidReason	ported	crates/psr7/tests/response_test.rs::test_constructor_rejects_invalid_reason
+tests/ResponseTest.php	ResponseTest::testConstructorRejectsInvalidVersion	ported	crates/psr7/tests/response_test.rs::test_constructor_rejects_invalid_version
+tests/ResponseTest.php	ResponseTest::testConstructorRejectsTrailingLineFeedInHeader	ported	crates/psr7/tests/response_test.rs::test_constructor_rejects_trailing_line_feed_in_header
+tests/ResponseTest.php	ResponseTest::testDefaultConstructor	ported	crates/psr7/tests/response_test.rs::test_default_constructor
+tests/ResponseTest.php	ResponseTest::testDefaultConstructorSeekBody	ported	crates/psr7/tests/response_test.rs::test_default_constructor_seek_body
+tests/ResponseTest.php	ResponseTest::testFalseyBody	ported	crates/psr7/tests/response_test.rs::test_falsey_body
+tests/ResponseTest.php	ResponseTest::testHeaderValuesAreTrimmed	ported	crates/psr7/tests/response_test.rs::test_header_values_are_trimmed
+tests/ResponseTest.php	ResponseTest::testNullBody	ported	crates/psr7/tests/response_test.rs::test_null_body
+tests/ResponseTest.php	ResponseTest::testReasonAllowsTabAndObsText	ported	crates/psr7/tests/response_test.rs::test_reason_allows_tab_and_obs_text
+tests/ResponseTest.php	ResponseTest::testSameInstanceWhenRemovingMissingHeader	ported	crates/psr7/tests/response_test.rs::test_same_instance_when_removing_missing_header
+tests/ResponseTest.php	ResponseTest::testSameInstanceWhenSameBody	ported	crates/psr7/tests/response_test.rs::test_same_instance_when_same_body
+tests/ResponseTest.php	ResponseTest::testSameInstanceWhenSameProtocol	ported	crates/psr7/tests/response_test.rs::test_same_instance_when_same_protocol
+tests/ResponseTest.php	ResponseTest::testStatusCanBeNumericString	ported	crates/psr7/tests/response_test.rs::test_status_can_be_numeric_string
+tests/ResponseTest.php	ResponseTest::testValidVersions	ported	crates/psr7/tests/response_test.rs::test_valid_versions
+tests/ResponseTest.php	ResponseTest::testWithAddedHeader	ported	crates/psr7/tests/response_test.rs::test_with_added_header
+tests/ResponseTest.php	ResponseTest::testWithAddedHeaderAsArray	ported	crates/psr7/tests/response_test.rs::test_with_added_header_as_array
+tests/ResponseTest.php	ResponseTest::testWithAddedHeaderRejectsTrailingLineFeed	ported	crates/psr7/tests/response_test.rs::test_with_added_header_rejects_trailing_line_feed
+tests/ResponseTest.php	ResponseTest::testWithAddedHeaderThatDoesNotExist	ported	crates/psr7/tests/response_test.rs::test_with_added_header_that_does_not_exist
+tests/ResponseTest.php	ResponseTest::testWithBody	ported	crates/psr7/tests/response_test.rs::test_with_body
+tests/ResponseTest.php	ResponseTest::testWithHeader	ported	crates/psr7/tests/response_test.rs::test_with_header
+tests/ResponseTest.php	ResponseTest::testWithHeaderAsArray	ported	crates/psr7/tests/response_test.rs::test_with_header_as_array
+tests/ResponseTest.php	ResponseTest::testWithHeaderReplacesDifferentCase	ported	crates/psr7/tests/response_test.rs::test_with_header_replaces_different_case
+tests/ResponseTest.php	ResponseTest::testWithInvalidHeader	ported	crates/psr7/tests/response_test.rs::test_with_invalid_header
+tests/ResponseTest.php	ResponseTest::testWithProtocolVersion	ported	crates/psr7/tests/response_test.rs::test_with_protocol_version
+tests/ResponseTest.php	ResponseTest::testWithProtocolVersionRejectsInvalidVersion	ported	crates/psr7/tests/response_test.rs::test_with_protocol_version_rejects_invalid_version
+tests/ResponseTest.php	ResponseTest::testWithStatusCodeAndNoReason	ported	crates/psr7/tests/response_test.rs::test_with_status_code_and_no_reason
+tests/ResponseTest.php	ResponseTest::testWithStatusCodeAndReason	ported	crates/psr7/tests/response_test.rs::test_with_status_code_and_reason
+tests/ResponseTest.php	ResponseTest::testWithStatusRejectsInvalidReason	ported	crates/psr7/tests/response_test.rs::test_with_status_rejects_invalid_reason
+tests/ResponseTest.php	ResponseTest::testWithoutHeaderThatDoesNotExist	ported	crates/psr7/tests/response_test.rs::test_without_header_that_does_not_exist
+tests/ResponseTest.php	ResponseTest::testWithoutHeaderThatExists	ported	crates/psr7/tests/response_test.rs::test_without_header_that_exists
+tests/ServerRequestTest.php	ServerRequestTest::testAttributes	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testConstructorRejectsInvalidMethod	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testConstructorRejectsInvalidVersion	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testCookieParams	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testNullAttribute	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testParsedBody	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testQueryParams	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testServerParams	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testUploadedFiles	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testWithMethodRejectsInvalidMethod	pending	
+tests/ServerRequestTest.php	ServerRequestTest::testWithProtocolVersionRejectsInvalidVersion	pending	
+tests/StreamTest.php	StreamTest::testBuildFromString	ported	crates/psr7/tests/stream_test.rs::test_build_from_string
+tests/StreamTest.php	StreamTest::testCanDetachStream	ported	crates/psr7/tests/stream_test.rs::test_can_detach_stream
+tests/StreamTest.php	StreamTest::testChecksEof	ported	crates/psr7/tests/stream_test.rs::test_checks_eof
+tests/StreamTest.php	StreamTest::testCloseClearProperties	ported	crates/psr7/tests/stream_test.rs::test_close_clear_properties
+tests/StreamTest.php	StreamTest::testConstructorInitializesProperties	ported	crates/psr7/tests/stream_test.rs::test_constructor_initializes_properties
+tests/StreamTest.php	StreamTest::testConstructorSeekWithStringContent	n/a: a string of 200000+ bytes goes into the Nyholm-Psr7-Zval:// user stream wrapper; php-value has no user stream wrappers	
+tests/StreamTest.php	StreamTest::testConvertsToString	ported	crates/psr7/tests/stream_test.rs::test_converts_to_string
+tests/StreamTest.php	StreamTest::testEnsuresSizeIsConsistent	ported	crates/psr7/tests/stream_test.rs::test_ensures_size_is_consistent
+tests/StreamTest.php	StreamTest::testGetSize	ported	crates/psr7/tests/stream_test.rs::test_get_size
+tests/StreamTest.php	StreamTest::testGetsContents	ported	crates/psr7/tests/stream_test.rs::test_gets_contents
+tests/StreamTest.php	StreamTest::testProvidesStreamPosition	ported	crates/psr7/tests/stream_test.rs::test_provides_stream_position
+tests/StreamTest.php	StreamTest::testStreamClosesHandleOnDestruct	ported	crates/psr7/tests/stream_test.rs::test_stream_closes_handle_on_destruct
+tests/StreamTest.php	StreamTest::testUnseekableStreamWrapper	n/a: user stream wrapper (stream_wrapper_register)	
+tests/UploadedFileTest.php	UploadedFileTest::testCannotRetrieveStreamAfterMove	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testConstructorDoesNotRaiseExceptionForInvalidStreamWhenErrorStatusPresent	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testGetStream	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testGetStreamRaisesExceptionWhenErrorStatusPresent	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testGetStreamReturnsOriginalStreamObject	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testGetStreamReturnsWrappedPhpStream	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testMoveCannotBeCalledMoreThanOnce	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testMoveRaisesExceptionForInvalidPath	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testMoveToCreatesStreamIfOnlyAFilenameWasProvided	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testMoveToRaisesExceptionWhenErrorStatusPresent	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testRaisesExceptionOnInvalidClientFilename	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testRaisesExceptionOnInvalidClientMediaType	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testRaisesExceptionOnInvalidErrorStatus	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testRaisesExceptionOnInvalidStreamOrFile	pending	
+tests/UploadedFileTest.php	UploadedFileTest::testSuccessful	pending	
+tests/UriTest.php	UriTest::testAddsSlashForRelativeUriStringWithHost	ported	crates/psr7/tests/uri_test.rs::test_adds_slash_for_relative_uri_string_with_host
+tests/UriTest.php	UriTest::testAllowsForRelativeUri	ported	crates/psr7/tests/uri_test.rs::test_allows_for_relative_uri
+tests/UriTest.php	UriTest::testAuthorityWithUserInfoButWithoutHost	ported	crates/psr7/tests/uri_test.rs::test_authority_with_user_info_but_without_host
+tests/UriTest.php	UriTest::testCanConstructFalseyUriParts	ported	crates/psr7/tests/uri_test.rs::test_can_construct_falsey_uri_parts
+tests/UriTest.php	UriTest::testCanParseFalseyUriParts	ported	crates/psr7/tests/uri_test.rs::test_can_parse_falsey_uri_parts
+tests/UriTest.php	UriTest::testCanTransformAndRetrievePartsIndividually	ported	crates/psr7/tests/uri_test.rs::test_can_transform_and_retrieve_parts_individually
+tests/UriTest.php	UriTest::testDefaultReturnValuesOfGetters	ported	crates/psr7/tests/uri_test.rs::test_default_return_values_of_getters
+tests/UriTest.php	UriTest::testFragmentMustHaveCorrectType	n/a: passes an array where Rust takes a byte string	
+tests/UriTest.php	UriTest::testHostIsNormalizedToLowercase	ported	crates/psr7/tests/uri_test.rs::test_host_is_normalized_to_lowercase
+tests/UriTest.php	UriTest::testHostMustHaveCorrectType	n/a: passes an array where Rust takes a byte string	
+tests/UriTest.php	UriTest::testHostRejectsControlCharacters	ported	crates/psr7/tests/uri_test.rs::test_host_rejects_control_characters
+tests/UriTest.php	UriTest::testImmutability	ported	crates/psr7/tests/uri_test.rs::test_immutability
+tests/UriTest.php	UriTest::testInvalidUrisThrowException	ported	crates/psr7/tests/uri_test.rs::test_invalid_uris_throw_exception
+tests/UriTest.php	UriTest::testParseUriPortCanBeZero	ported	crates/psr7/tests/uri_test.rs::test_parse_uri_port_can_be_zero
+tests/UriTest.php	UriTest::testParseUriPortCannotBeNegative	ported	crates/psr7/tests/uri_test.rs::test_parse_uri_port_cannot_be_negative
+tests/UriTest.php	UriTest::testParsesProvidedUri	ported	crates/psr7/tests/uri_test.rs::test_parses_provided_uri
+tests/UriTest.php	UriTest::testPathMustHaveCorrectType	n/a: passes an array where Rust takes a byte string	
+tests/UriTest.php	UriTest::testPortCanBeRemoved	ported	crates/psr7/tests/uri_test.rs::test_port_can_be_removed
+tests/UriTest.php	UriTest::testPortIsNullIfStandardPortForScheme	ported	crates/psr7/tests/uri_test.rs::test_port_is_null_if_standard_port_for_scheme
+tests/UriTest.php	UriTest::testPortIsReturnedIfSchemeUnknown	ported	crates/psr7/tests/uri_test.rs::test_port_is_returned_if_scheme_unknown
+tests/UriTest.php	UriTest::testPortMustBeValid	ported	crates/psr7/tests/uri_test.rs::test_port_must_be_valid
+tests/UriTest.php	UriTest::testPortPassedAsStringIsCastedToInt	ported	crates/psr7/tests/uri_test.rs::test_port_passed_as_string_is_casted_to_int
+tests/UriTest.php	UriTest::testQueryMustHaveCorrectType	n/a: passes an array where Rust takes a byte string	
+tests/UriTest.php	UriTest::testRemoveExtraSlashesWihoutHost	ported	crates/psr7/tests/uri_test.rs::test_remove_extra_slashes_wihout_host
+tests/UriTest.php	UriTest::testSchemeIsNormalizedToLowercase	ported	crates/psr7/tests/uri_test.rs::test_scheme_is_normalized_to_lowercase
+tests/UriTest.php	UriTest::testSchemeMustHaveCorrectType	n/a: passes an array where Rust takes a byte string	
+tests/UriTest.php	UriTest::testStandardPortIsNullIfSchemeChanges	ported	crates/psr7/tests/uri_test.rs::test_standard_port_is_null_if_scheme_changes
+tests/UriTest.php	UriTest::testSupportsUrlEncodedValues	ported	crates/psr7/tests/uri_test.rs::test_supports_url_encoded_values
+tests/UriTest.php	UriTest::testUriComponentsGetEncodedProperly	ported	crates/psr7/tests/uri_test.rs::test_uri_components_get_encoded_properly
+tests/UriTest.php	UriTest::testUtf8Host	ported	crates/psr7/tests/uri_test.rs::test_utf8_host
+tests/UriTest.php	UriTest::testValidUrisStayValid	ported	crates/psr7/tests/uri_test.rs::test_valid_uris_stay_valid
+tests/UriTest.php	UriTest::testWithFragmentEncodesProperly	ported	crates/psr7/tests/uri_test.rs::test_with_fragment_encodes_properly
+tests/UriTest.php	UriTest::testWithPathEncodesProperly	ported	crates/psr7/tests/uri_test.rs::test_with_path_encodes_properly
+tests/UriTest.php	UriTest::testWithPortCannotBeNegative	ported	crates/psr7/tests/uri_test.rs::test_with_port_cannot_be_negative
+tests/UriTest.php	UriTest::testWithQueryEncodesProperly	ported	crates/psr7/tests/uri_test.rs::test_with_query_encodes_properly

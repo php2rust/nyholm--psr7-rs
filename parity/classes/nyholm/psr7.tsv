@@ -1,0 +1,12 @@
+# nyholm/psr7 at 26c1581611614447a5ff753a450390a23f3e323e: upstream file	classes	code lines	status	rust files
+src/Factory/HttplugFactory.php	HttplugFactory	34	pending	
+src/Factory/Psr17Factory.php	Psr17Factory	54	ported	crates/psr7/src/factory/psr17_factory.rs
+src/MessageTrait.php	MessageTrait	146	ported	crates/psr7/src/message_trait.rs
+src/Request.php	Request	26	ported	crates/psr7/src/request.rs
+src/RequestTrait.php	RequestTrait	87	ported	crates/psr7/src/request.rs
+src/Response.php	Response	65	ported	crates/psr7/src/response.rs
+src/ServerRequest.php	ServerRequest	116	pending	
+src/Stream.php	Stream	287	ported	crates/psr7/src/stream.rs
+src/StreamTrait.php	StreamTrait StreamTrait	39	ported	crates/psr7/src/stream.rs
+src/UploadedFile.php	UploadedFile	117	pending	
+src/Uri.php	Uri	234	ported	crates/psr7/src/uri.rs
