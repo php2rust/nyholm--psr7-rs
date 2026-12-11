@@ -1,0 +1,14 @@
+# rust file	package	upstream path	reference
+crates/psr7/src/factory/psr17_factory.rs	nyholm/psr7	src/Factory/Psr17Factory.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/message_trait.rs	nyholm/psr7	src/MessageTrait.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/request.rs	nyholm/psr7	src/Request.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/request.rs	nyholm/psr7	src/RequestTrait.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/response.rs	nyholm/psr7	src/Response.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/stream.rs	nyholm/psr7	src/Stream.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/stream.rs	nyholm/psr7	src/StreamTrait.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/uri.rs	nyholm/psr7	src/Uri.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/tests/factory/psr17_factory_test.rs	nyholm/psr7	tests/Factory/Psr17FactoryTest.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/tests/request_test.rs	nyholm/psr7	tests/RequestTest.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/tests/response_test.rs	nyholm/psr7	tests/ResponseTest.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/tests/stream_test.rs	nyholm/psr7	tests/StreamTest.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/tests/uri_test.rs	nyholm/psr7	tests/UriTest.php	26c1581611614447a5ff753a450390a23f3e323e

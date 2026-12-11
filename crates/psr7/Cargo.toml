@@ -1,0 +1,23 @@
+[package]
+name = "nyholm-psr7"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+autotests = false
+description = "Port of nyholm/psr7: a small PSR-7 implementation with its PSR-17 factory"
+
+[dependencies]
+php-value = { workspace = true }
+psr-http-factory = { workspace = true }
+psr-http-message = { workspace = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+rstest = "0.26"
+
+[[test]]
+name = "main"
+path = "tests/main.rs"
