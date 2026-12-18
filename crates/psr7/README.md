@@ -16,9 +16,9 @@ nyholm/psr7 copyright Tobias Nyholm. Unofficial.
 | `ServerRequest` | `server_request.rs` | ServerRequestTest 11/11 |
 | `UploadedFile` | `uploaded_file.rs` | UploadedFileTest 15/15 |
 | `Factory\Psr17Factory` | `factory/psr17_factory.rs` | Psr17FactoryTest 1/1; every PSR-17 factory |
-| `Factory\HttplugFactory` (php-http/message-factory) | not ported | HttplugFactoryTest 4 pending |
+| `Factory\HttplugFactory` | `factory/httplug_factory.rs` | HttplugFactoryTest 4/4 |
 
-`parity/nyholm/psr7.tsv`: 157 tests, 146 ported, 7 n/a, 4 pending.
+`parity/nyholm/psr7.tsv`: 157 tests, 150 ported, 7 n/a.
 
 ## Rust shape
 
@@ -37,6 +37,11 @@ nyholm/psr7 copyright Tobias Nyholm. Unofficial.
   phrase; with `Some(b"")` the phrase stays empty, as upstream tells the
   two apart with `func_num_args()`.
 - `ServerRequest` holds a `Request` for the message and request parts.
+- `HttplugFactory` has the methods of php-http/message-factory's
+  `MessageFactory`, `StreamFactory` and `UriFactory` but implements no
+  trait: that package is deprecated and has no port. The
+  `E_USER_DEPRECATED` notice upstream raises when the class loads is not
+  raised (php-value's error handler has no such level).
 - `UploadedFile::new()` takes PHP values, as upstream checks their types
   (`StreamOrFile::Stream` for a `StreamInterface`); `move_to_value()` is
   `moveTo()` with any value. A file is moved with `rename()`, as upstream
