@@ -1,6 +1,6 @@
 //! Port of nyholm/psr7: a small, strict PSR-7 implementation (requests,
 //! server requests, responses, streams, uploaded files and URIs) and its
-//! PSR-17 factory.
+//! PSR-17 factory, and the deprecated `HttplugFactory`.
 //!
 //! PHP strings are bytes; requests and responses are values whose
 //! `with*()` methods return a copy, and streams and URIs are the shared
@@ -8,8 +8,6 @@
 //! [`psr_http_message::Uri`]), so `===` on them is `Arc::ptr_eq`. A
 //! `with*()` method that upstream answers with `$this` when nothing
 //! changes gives the same handle back.
-//!
-//! Not ported yet: `HttplugFactory` (php-http/message-factory).
 //!
 //! nyholm/psr7 copyright (c) 2016 Tobias Nyholm; MIT.
 //!
@@ -28,6 +26,7 @@ pub mod stream;
 pub mod uploaded_file;
 pub mod uri;
 
+pub use factory::httplug_factory::HttplugFactory;
 pub use factory::psr17_factory::Psr17Factory;
 pub use request::Request;
 pub use response::Response;

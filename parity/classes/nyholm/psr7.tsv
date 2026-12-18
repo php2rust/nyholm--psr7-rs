@@ -1,5 +1,5 @@
 # nyholm/psr7 at 26c1581611614447a5ff753a450390a23f3e323e: upstream file	classes	code lines	status	rust files
-src/Factory/HttplugFactory.php	HttplugFactory	34	pending	
+src/Factory/HttplugFactory.php	HttplugFactory	34	ported	crates/psr7/src/factory/httplug_factory.rs
 src/Factory/Psr17Factory.php	Psr17Factory	54	ported	crates/psr7/src/factory/psr17_factory.rs
 src/MessageTrait.php	MessageTrait	146	ported	crates/psr7/src/message_trait.rs
 src/Request.php	Request	26	ported	crates/psr7/src/request.rs

@@ -2,4 +2,5 @@
 //!
 //! Upstream: none
 
+mod httplug_factory_test;
 mod psr17_factory_test;

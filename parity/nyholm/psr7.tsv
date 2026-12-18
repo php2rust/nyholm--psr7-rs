@@ -1,8 +1,8 @@
 # nyholm/psr7 at 26c1581611614447a5ff753a450390a23f3e323e: upstream test	method	status	rust test
-tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateRequest	pending	
-tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateResponse	pending	
-tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateStream	pending	
-tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateUri	pending	
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateRequest	ported	crates/psr7/tests/factory/httplug_factory_test.rs::test_create_request
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateResponse	ported	crates/psr7/tests/factory/httplug_factory_test.rs::test_create_response
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateStream	ported	crates/psr7/tests/factory/httplug_factory_test.rs::test_create_stream
+tests/Factory/HttplugFactoryTest.php	HttplugFactoryTest::testCreateUri	ported	crates/psr7/tests/factory/httplug_factory_test.rs::test_create_uri
 tests/Factory/Psr17FactoryTest.php	Psr17FactoryTest::testCreateResponse	ported	crates/psr7/tests/factory/psr17_factory_test.rs::test_create_response
 tests/RequestTest.php	RequestTest::testAddsPortToHeader	ported	crates/psr7/tests/request_test.rs::test_adds_port_to_header
 tests/RequestTest.php	RequestTest::testAddsPortToHeaderAndReplacePreviousPort	ported	crates/psr7/tests/request_test.rs::test_adds_port_to_header_and_replace_previous_port
