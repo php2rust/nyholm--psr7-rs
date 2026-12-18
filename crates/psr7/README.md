@@ -1,7 +1,8 @@
 # nyholm/psr7
 
 Private workspace crate: a port of `nyholm/psr7` 1.8.3 (`26c15816`), the
-PSR-7 implementation symfony/http-client's Psr18Client tests use. MIT;
+PSR-7 implementation symfony/http-client's Psr18Client tests and
+symfony/psr-http-message-bridge use. MIT;
 nyholm/psr7 copyright Tobias Nyholm. Unofficial.
 
 ## Status
@@ -12,11 +13,12 @@ nyholm/psr7 copyright Tobias Nyholm. Unofficial.
 | `MessageTrait`, `Request`, `RequestTrait` | `message_trait.rs`, `request.rs` | RequestTest 38/38 |
 | `Response` | `response.rs` | ResponseTest 40/40 |
 | `Uri` | `uri.rs` | UriTest 30 ported, 5 n/a (non-string arguments) |
-| `Factory\Psr17Factory` | `factory/psr17_factory.rs` | Psr17FactoryTest 1/1; the request, response, stream and URI factories only |
-| `ServerRequest`, `UploadedFile` | not ported | ServerRequestTest 11, UploadedFileTest 15 pending |
+| `ServerRequest` | `server_request.rs` | ServerRequestTest 11/11 |
+| `UploadedFile` | `uploaded_file.rs` | UploadedFileTest 15/15 |
+| `Factory\Psr17Factory` | `factory/psr17_factory.rs` | Psr17FactoryTest 1/1; every PSR-17 factory |
 | `Factory\HttplugFactory` (php-http/message-factory) | not ported | HttplugFactoryTest 4 pending |
 
-`parity/nyholm/psr7.tsv`: 157 tests, 120 ported, 7 n/a, 30 pending.
+`parity/nyholm/psr7.tsv`: 157 tests, 146 ported, 7 n/a, 4 pending.
 
 ## Rust shape
 
@@ -34,3 +36,8 @@ nyholm/psr7 copyright Tobias Nyholm. Unofficial.
 - `createResponse()` with no reason phrase (`None`) gets the standard
   phrase; with `Some(b"")` the phrase stays empty, as upstream tells the
   two apart with `func_num_args()`.
+- `ServerRequest` holds a `Request` for the message and request parts.
+- `UploadedFile::new()` takes PHP values, as upstream checks their types
+  (`StreamOrFile::Stream` for a `StreamInterface`); `move_to_value()` is
+  `moveTo()` with any value. A file is moved with `rename()`, as upstream
+  does under the CLI SAPI.

@@ -13,5 +13,7 @@ mod support;
 mod factory;
 mod request_test;
 mod response_test;
+mod server_request_test;
 mod stream_test;
+mod uploaded_file_test;
 mod uri_test;

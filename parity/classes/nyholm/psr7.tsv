@@ -5,8 +5,8 @@ src/MessageTrait.php	MessageTrait	146	ported	crates/psr7/src/message_trait.rs
 src/Request.php	Request	26	ported	crates/psr7/src/request.rs
 src/RequestTrait.php	RequestTrait	87	ported	crates/psr7/src/request.rs
 src/Response.php	Response	65	ported	crates/psr7/src/response.rs
-src/ServerRequest.php	ServerRequest	116	pending	
+src/ServerRequest.php	ServerRequest	116	ported	crates/psr7/src/server_request.rs
 src/Stream.php	Stream	287	ported	crates/psr7/src/stream.rs
 src/StreamTrait.php	StreamTrait StreamTrait	39	ported	crates/psr7/src/stream.rs
-src/UploadedFile.php	UploadedFile	117	pending	
+src/UploadedFile.php	UploadedFile	117	ported	crates/psr7/src/uploaded_file.rs
 src/Uri.php	Uri	234	ported	crates/psr7/src/uri.rs
