@@ -38,9 +38,9 @@ fn test_constructor_initializes_properties() {
         Value::String("php://temp".into())
     );
     assert!(matches!(stream.get_metadata(None), Value::Array(_)));
-    assert_eq!(stream.get_size(), Some(4));
+    assert_eq!(stream.get_size().unwrap(), Some(4));
     assert!(!stream.eof());
-    stream.close();
+    stream.close().unwrap();
 }
 
 #[test]
@@ -58,7 +58,7 @@ fn test_converts_to_string() {
     let stream = Stream::create(handle);
     assert_eq!(stream.to_php_string(), PhpString::from("data"));
     assert_eq!(stream.to_php_string(), PhpString::from("data"));
-    stream.close();
+    stream.close().unwrap();
 }
 
 #[test]
@@ -66,7 +66,7 @@ fn test_build_from_string() {
     let stream = Stream::create("data");
     assert_eq!(stream.get_contents().unwrap(), PhpString::from("data"));
     assert_eq!(stream.to_php_string(), PhpString::from("data"));
-    stream.close();
+    stream.close().unwrap();
 }
 
 #[test]
@@ -88,7 +88,7 @@ fn test_checks_eof() {
     assert!(!stream.eof());
     stream.read(4).unwrap();
     assert!(stream.eof());
-    stream.close();
+    stream.close().unwrap();
 }
 
 #[test]
@@ -98,10 +98,10 @@ fn test_get_size() {
     let size = i64::try_from(fs::metadata(&path).unwrap().len()).unwrap();
     let handle = fopen(&path, "r");
     let stream = Stream::create(handle);
-    assert_eq!(stream.get_size(), Some(size));
+    assert_eq!(stream.get_size().unwrap(), Some(size));
     // Load from cache
-    assert_eq!(stream.get_size(), Some(size));
-    stream.close();
+    assert_eq!(stream.get_size().unwrap(), Some(size));
+    stream.close().unwrap();
 }
 
 #[test]
@@ -109,11 +109,11 @@ fn test_ensures_size_is_consistent() {
     let h = fopen("php://temp", "w+");
     assert_eq!(stream::fwrite(&h, b"foo").unwrap(), Some(3));
     let stream = Stream::create(h);
-    assert_eq!(stream.get_size(), Some(3));
+    assert_eq!(stream.get_size().unwrap(), Some(3));
     assert_eq!(stream.write(b"test").unwrap(), 4);
-    assert_eq!(stream.get_size(), Some(7));
-    assert_eq!(stream.get_size(), Some(7));
-    stream.close();
+    assert_eq!(stream.get_size().unwrap(), Some(7));
+    assert_eq!(stream.get_size().unwrap(), Some(7));
+    stream.close().unwrap();
 }
 
 #[test]
@@ -129,7 +129,7 @@ fn test_provides_stream_position() {
         stream::ftell(&handle).unwrap(),
         Some(stream.tell().unwrap())
     );
-    stream.close();
+    stream.close().unwrap();
 }
 
 #[test]
@@ -149,7 +149,7 @@ fn test_can_detach_stream() {
     assert!(stream.seek(10, Whence::Set).is_err());
     assert!(stream.tell().is_err());
     assert!(stream.eof());
-    assert_eq!(stream.get_size(), None);
+    assert_eq!(stream.get_size().unwrap(), None);
     assert!(stream.get_contents().is_err());
     // `(string) $stream` throws from PHP 7.4 on.
     assert!(stream.try_to_string().is_err());
@@ -159,11 +159,11 @@ fn test_can_detach_stream() {
 fn test_close_clear_properties() {
     let handle = fopen("php://temp", "r+");
     let stream = Stream::create(handle);
-    stream.close();
+    stream.close().unwrap();
     assert!(!stream.is_seekable());
     assert!(!stream.is_readable());
     assert!(!stream.is_writable());
-    assert_eq!(stream.get_size(), None);
+    assert_eq!(stream.get_size().unwrap(), None);
     assert_eq!(
         stream.get_metadata(None),
         Value::Array(php_value::PhpArray::new())

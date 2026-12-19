@@ -235,12 +235,14 @@ impl StreamInterface for NeverToString {
     fn to_php_string(&self) -> PhpString {
         panic!("__toString() must not be called")
     }
-    fn close(&self) {}
+    fn close(&self) -> Result<(), Thrown> {
+        Ok(())
+    }
     fn detach(&self) -> Option<Resource> {
         None
     }
-    fn get_size(&self) -> Option<i64> {
-        None
+    fn get_size(&self) -> Result<Option<i64>, Thrown> {
+        Ok(None)
     }
     fn tell(&self) -> Result<i64, Thrown> {
         self.0.tell()

@@ -227,7 +227,7 @@ fn memory_stream(bytes: &[u8]) -> Resource {
 impl Drop for Stream {
     /// `__destruct()`: closes the resource.
     fn drop(&mut self) {
-        self.close();
+        let _ = self.close();
     }
 }
 
@@ -257,14 +257,15 @@ impl StreamInterface for Stream {
         self.try_to_string().unwrap_or_default()
     }
 
-    fn close(&self) {
+    fn close(&self) -> Result<(), Thrown> {
         let resource = lock(&self.state).stream.clone();
         if let Some(resource) = resource {
             if resource.is_open() {
-                let _ = stream::fclose(&resource);
+                stream::fclose(&resource)?;
             }
             self.detach();
         }
+        Ok(())
     }
 
     fn detach(&self) -> Option<Resource> {
@@ -280,19 +281,29 @@ impl StreamInterface for Stream {
         result
     }
 
-    fn get_size(&self) -> Option<i64> {
+    /// A copy holds the same resource.
+    fn detach_clone(&self) -> Result<Option<Resource>, Thrown> {
+        Ok(lock(&self.state).stream.clone())
+    }
+
+    fn get_size(&self) -> Result<Option<i64>, Thrown> {
         let resource = {
             let state = lock(&self.state);
             if state.size.is_some() {
-                return state.size;
+                return Ok(state.size);
             }
-            state.stream.clone()?
+            let Some(resource) = state.stream.clone() else {
+                return Ok(None);
+            };
+            resource
         };
         // `clearstatcache(true, $uri)`: php-value keeps no stat cache.
         let _ = self.uri();
-        let size = fstat_size(&resource)?;
-        lock(&self.state).size = Some(size);
-        Some(size)
+        let size = fstat_size(&resource);
+        if size.is_some() {
+            lock(&self.state).size = size;
+        }
+        Ok(size)
     }
 
     fn tell(&self) -> Result<i64, Thrown> {

@@ -192,7 +192,7 @@ fn test_successful() {
     let stream = Stream::create("Foo bar!");
     let upload = UploadedFile::new(
         stream.clone().into(),
-        &stream.get_size().map_or(Value::Null, Value::Int),
+        &stream.get_size().unwrap().map_or(Value::Null, Value::Int),
         &Value::Int(0),
         &Value::from("filename.txt"),
         &Value::from("text/plain"),
@@ -204,7 +204,7 @@ fn test_successful() {
 
     assert_eq!(
         (
-            stream.get_size(),
+            stream.get_size().unwrap(),
             Some("filename.txt".into()),
             Some("text/plain".into()),
             stream.to_php_string().to_string(),

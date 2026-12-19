@@ -121,9 +121,11 @@ impl UploadedFileFactoryInterface for Psr17Factory {
         client_filename: Option<&[u8]>,
         client_media_type: Option<&[u8]>,
     ) -> Result<PsrUploadedFile, Thrown> {
-        let size = size
-            .or_else(|| stream.get_size())
-            .map_or(Value::Null, Value::Int);
+        let size = match size {
+            Some(size) => Some(size),
+            None => stream.get_size()?,
+        }
+        .map_or(Value::Null, Value::Int);
         let text = |s: Option<&[u8]>| s.map_or(Value::Null, |s| Value::String(s.into()));
         Ok(sync::Arc::new(UploadedFile::new(
             StreamOrFile::Stream(stream),
