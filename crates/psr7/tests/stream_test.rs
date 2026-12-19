@@ -12,12 +12,13 @@
 //!
 //! Upstream: nyholm/psr7 tests/StreamTest.php
 
-use std::fs;
+use std::{env, fs, process};
 
 use nyholm_psr7::Stream;
+use php_value::json::decode_assoc;
 use php_value::stream::{self, Resource};
-use php_value::{PhpString, Value};
-use psr_http_message::{StreamInterface, Whence};
+use php_value::{Key, PhpArray, PhpString, Value};
+use psr_http_message::{Stream as PsrStream, StreamInterface, Whence};
 
 fn fopen(filename: &str, mode: &str) -> Resource {
     stream::fopen(filename.as_bytes(), mode.as_bytes())
@@ -56,8 +57,8 @@ fn test_converts_to_string() {
     let handle = fopen("php://temp", "w+");
     stream::fwrite(&handle, b"data").unwrap();
     let stream = Stream::create(handle);
-    assert_eq!(stream.to_php_string(), PhpString::from("data"));
-    assert_eq!(stream.to_php_string(), PhpString::from("data"));
+    assert_eq!(stream.to_php_string().unwrap(), PhpString::from("data"));
+    assert_eq!(stream.to_php_string().unwrap(), PhpString::from("data"));
     stream.close().unwrap();
 }
 
@@ -65,7 +66,7 @@ fn test_converts_to_string() {
 fn test_build_from_string() {
     let stream = Stream::create("data");
     assert_eq!(stream.get_contents().unwrap(), PhpString::from("data"));
-    assert_eq!(stream.to_php_string(), PhpString::from("data"));
+    assert_eq!(stream.to_php_string().unwrap(), PhpString::from("data"));
     stream.close().unwrap();
 }
 
@@ -135,7 +136,6 @@ fn test_provides_stream_position() {
 #[test]
 fn test_can_detach_stream() {
     let r = fopen("php://temp", "w+");
-    // `Stream::create($r)` is `new Stream($r)`, which keeps try_to_string().
     let stream = Stream::new(r.clone());
     stream.write(b"foo").unwrap();
     assert!(stream.is_readable());
@@ -152,7 +152,7 @@ fn test_can_detach_stream() {
     assert_eq!(stream.get_size().unwrap(), None);
     assert!(stream.get_contents().is_err());
     // `(string) $stream` throws from PHP 7.4 on.
-    assert!(stream.try_to_string().is_err());
+    assert!(stream.to_php_string().is_err());
 }
 
 #[test]
@@ -168,4 +168,49 @@ fn test_close_clear_properties() {
         stream.get_metadata(None),
         Value::Array(php_value::PhpArray::new())
     );
+}
+
+/// The case `name` of `oracle/recorders/stream_to_string.php`.
+fn recorded_stream(name: &str) -> PsrStream {
+    if name == "write only" {
+        let file = env::temp_dir().join(format!("nyholm-stream-to-string-{}", process::id()));
+        let stream = Stream::create(fopen(file.to_str().unwrap(), "w"));
+        fs::remove_file(&file).unwrap();
+        return stream;
+    }
+    let stream = Stream::create("body");
+    match name {
+        "open" => {}
+        "detached" => drop(stream.detach()),
+        "closed" => stream.close().unwrap(),
+        _ => panic!("no case {name}"),
+    }
+    stream
+}
+
+/// `(string) $stream` gives and throws what PHP 8.4.27 does. Upstream has
+/// no test for the exception's message.
+#[test]
+fn to_string_gives_and_throws_what_php_does() {
+    let json = include_bytes!("data/stream_to_string.json");
+    let Value::Array(cases) = decode_assoc(json, 512, false).unwrap() else {
+        panic!("stream_to_string.json holds no object");
+    };
+    assert_eq!(cases.len(), 4);
+    for (name, expected) in &cases {
+        let (Key::Str(name), Value::Array(expected)) = (name, expected) else {
+            panic!("bad case");
+        };
+        let name = String::from_utf8_lossy(name.as_bytes());
+        let mut result = PhpArray::new();
+        match recorded_stream(&name).to_php_string() {
+            Ok(string) => result.insert("string", Value::String(string)),
+            Err(e) => {
+                result.insert("class", Value::from(e.class.as_str()));
+                result.insert("message", Value::String(e.message.clone()));
+                result.insert("code", Value::Int(e.code));
+            }
+        }
+        assert_eq!(&result, expected, "{name}");
+    }
 }

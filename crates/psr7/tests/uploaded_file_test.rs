@@ -184,7 +184,7 @@ fn test_get_stream() {
 
     let stream = upload.get_stream().unwrap();
 
-    assert_eq!("Foobar\n", stream.to_php_string().to_string());
+    assert_eq!("Foobar\n", stream.to_php_string().unwrap().to_string());
 }
 
 #[test]
@@ -207,7 +207,7 @@ fn test_successful() {
             stream.get_size().unwrap(),
             Some("filename.txt".into()),
             Some("text/plain".into()),
-            stream.to_php_string().to_string(),
+            stream.to_php_string().unwrap().to_string(),
         ),
         (
             upload.get_size(),

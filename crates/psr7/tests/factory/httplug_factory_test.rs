@@ -27,7 +27,10 @@ fn test_create_request() {
         r.get_uri().to_php_string()
     );
     assert_eq!(PhpString::from("2.0"), r.get_protocol_version());
-    assert_eq!(PhpString::from("foobar"), r.get_body().to_php_string());
+    assert_eq!(
+        PhpString::from("foobar"),
+        r.get_body().to_php_string().unwrap()
+    );
 
     let headers = r.get_headers();
     assert_eq!(2, headers.len()); // Including HOST
@@ -53,7 +56,10 @@ fn test_create_response() {
     assert_eq!(217, r.get_status_code());
     assert_eq!(PhpString::from("Perfect"), r.get_reason_phrase());
     assert_eq!(PhpString::from("2.0"), r.get_protocol_version());
-    assert_eq!(PhpString::from("foobar"), r.get_body().to_php_string());
+    assert_eq!(
+        PhpString::from("foobar"),
+        r.get_body().to_php_string().unwrap()
+    );
 
     let headers = r.get_headers();
     assert_eq!(1, headers.len());
@@ -68,7 +74,7 @@ fn test_create_response() {
 fn test_create_stream() {
     let factory = HttplugFactory;
     let stream = factory.create_stream(Some("foobar".into()));
-    assert_eq!(PhpString::from("foobar"), stream.to_php_string());
+    assert_eq!(PhpString::from("foobar"), stream.to_php_string().unwrap());
 }
 
 #[test]

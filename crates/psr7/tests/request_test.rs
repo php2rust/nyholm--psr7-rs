@@ -163,13 +163,16 @@ fn test_can_construct_with_body() {
         b"1.1",
     )
     .unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("baz"));
+    assert_eq!(
+        r.get_body().to_php_string().unwrap(),
+        PhpString::from("baz")
+    );
 }
 
 #[test]
 fn test_null_body() {
     let r = Request::new(b"GET", "/".into(), &PhpArray::new(), None, b"1.1").unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from(""));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from(""));
 }
 
 #[test]
@@ -182,7 +185,7 @@ fn test_falsey_body() {
         b"1.1",
     )
     .unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("0"));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from("0"));
 }
 
 #[test]

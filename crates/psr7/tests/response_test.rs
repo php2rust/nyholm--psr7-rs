@@ -194,7 +194,7 @@ fn test_default_constructor() {
     assert_eq!(r.get_protocol_version(), PhpString::from("1.1"));
     assert_eq!(r.get_reason_phrase(), PhpString::from("OK"));
     assert_eq!(r.get_headers(), Headers::new());
-    assert_eq!(r.get_body().to_php_string(), PhpString::from(""));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from(""));
 }
 
 #[test]
@@ -232,7 +232,7 @@ fn test_can_construct_with_status_code_and_empty_reason() {
 struct NeverToString(PsrStream);
 
 impl StreamInterface for NeverToString {
-    fn to_php_string(&self) -> PhpString {
+    fn to_php_string(&self) -> Result<PhpString, Thrown> {
         panic!("__toString() must not be called")
     }
     fn close(&self) -> Result<(), Thrown> {
@@ -322,19 +322,22 @@ fn test_can_construct_with_headers_as_array() {
 #[test]
 fn test_can_construct_with_body() {
     let r = Response::new(200, &PhpArray::new(), Some("baz".into()), b"1.1", None).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("baz"));
+    assert_eq!(
+        r.get_body().to_php_string().unwrap(),
+        PhpString::from("baz")
+    );
 }
 
 #[test]
 fn test_null_body() {
     let r = Response::new(200, &PhpArray::new(), None, b"1.1", None).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from(""));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from(""));
 }
 
 #[test]
 fn test_falsey_body() {
     let r = Response::new(200, &PhpArray::new(), Some("0".into()), b"1.1", None).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("0"));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from("0"));
 }
 
 #[test]
@@ -392,7 +395,7 @@ fn test_same_instance_when_same_protocol() {
 fn test_with_body() {
     let b = Psr17Factory.create_stream(b"0");
     let r = new_response().with_body(b).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("0"));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from("0"));
 }
 
 #[test]

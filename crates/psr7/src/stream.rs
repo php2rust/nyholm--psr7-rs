@@ -199,17 +199,6 @@ impl Stream {
             _ => None,
         }
     }
-
-    /// `__toString()`, with the exception it throws (PHP 7.4 and later let
-    /// it out); the PSR trait's
-    /// [`to_php_string`](StreamInterface::to_php_string) gives an empty
-    /// string then.
-    pub fn try_to_string(&self) -> Result<PhpString, Thrown> {
-        if self.is_seekable() {
-            self.seek(0, Whence::Set)?;
-        }
-        self.get_contents()
-    }
 }
 
 /// `fopen('php://memory', 'r+')`, `fwrite()` and `fseek(0)`.
@@ -251,10 +240,13 @@ fn fstat_size(resource: &Resource) -> Option<i64> {
 
 impl StreamInterface for Stream {
     /// `__toString()`: the whole stream from the start (from the current
-    /// position when it cannot seek). The PSR trait returns a string, so a
-    /// failure gives nothing.
-    fn to_php_string(&self) -> PhpString {
-        self.try_to_string().unwrap_or_default()
+    /// position when it cannot seek), or what seeking or reading throws:
+    /// PHP 7.4 and later let the exception out.
+    fn to_php_string(&self) -> Result<PhpString, Thrown> {
+        if self.is_seekable() {
+            self.seek(0, Whence::Set)?;
+        }
+        self.get_contents()
     }
 
     fn close(&self) -> Result<(), Thrown> {
