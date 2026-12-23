@@ -284,7 +284,9 @@ impl StreamInterface for Stream {
             if state.size.is_some() {
                 return Ok(state.size);
             }
-            let Some(resource) = state.stream.clone() else {
+            let resource = state.stream.clone();
+            drop(state);
+            let Some(resource) = resource else {
                 return Ok(None);
             };
             resource
