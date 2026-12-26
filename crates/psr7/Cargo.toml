@@ -1,14 +1,21 @@
 [package]
-name = "nyholm-psr7"
-version = "0.1.0"
+name = "php2rs-nyholm-psr7"
+# This crate's own version, then the version of nyholm/psr7 it ports.
+version = "0.1.0+1.8.3"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
 autotests = false
-description = "Port of nyholm/psr7: a small PSR-7 implementation with its PSR-17 factory"
+description = "Port of nyholm/psr7 to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/nyholm--psr7-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "nyholm", "psr7"]
+include = ["/src", "/README.md", "/LICENSE*"]
 
 [dependencies]
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["value"] }
 psr-http-factory = { workspace = true }
 psr-http-message = { workspace = true }
 

@@ -3,7 +3,7 @@
 //!
 //! Upstream: nyholm/psr7 src/Response.php
 
-use php_value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
 use psr_http_message::{
     HeaderValue, Headers, MessageInterface, ResponseInterface, Stream as PsrStream,
 };
@@ -145,14 +145,6 @@ impl Response {
         }
     }
 
-    /// `withProtocolVersion()`, with its exception for an invalid version.
-    pub fn try_with_protocol_version(&self, version: &[u8]) -> Result<Self, Thrown> {
-        Ok(self
-            .message
-            .with_protocol_version(version)?
-            .map_or_else(|| self.clone(), |message| self.with_message(message)))
-    }
-
     /// `withHeader($header, $value)` with any PHP value (a number is a
     /// string there).
     pub fn try_with_header(&self, name: &[u8], value: &Value) -> Result<Self, Thrown> {
@@ -170,9 +162,11 @@ impl MessageInterface for Response {
         self.message.protocol_version()
     }
 
-    fn with_protocol_version(&self, version: &[u8]) -> Self {
-        self.try_with_protocol_version(version)
-            .unwrap_or_else(|_| self.clone())
+    fn with_protocol_version(&self, version: &[u8]) -> Result<Self, Thrown> {
+        Ok(self
+            .message
+            .with_protocol_version(version)?
+            .map_or_else(|| self.clone(), |message| self.with_message(message)))
     }
 
     fn get_headers(&self) -> Headers {

@@ -1,0 +1,20 @@
+{
+    "open": {
+        "string": "body"
+    },
+    "detached": {
+        "class": "RuntimeException",
+        "message": "Stream is detached",
+        "code": 0
+    },
+    "closed": {
+        "class": "RuntimeException",
+        "message": "Stream is detached",
+        "code": 0
+    },
+    "write only": {
+        "class": "RuntimeException",
+        "message": "Unable to read stream contents: stream_get_contents(): Read of 8192 bytes failed with errno=9 Bad file descriptor",
+        "code": 0
+    }
+}

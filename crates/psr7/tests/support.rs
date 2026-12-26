@@ -2,7 +2,7 @@
 //!
 //! Upstream: none
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// Asserts that `result` is the exception `class` with `message`
 /// (`expectException()` and `expectExceptionMessage()`).

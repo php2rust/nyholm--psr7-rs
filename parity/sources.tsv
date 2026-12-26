@@ -10,6 +10,7 @@ crates/psr7/src/stream.rs	nyholm/psr7	src/Stream.php	26c1581611614447a5ff753a450
 crates/psr7/src/stream.rs	nyholm/psr7	src/StreamTrait.php	26c1581611614447a5ff753a450390a23f3e323e
 crates/psr7/src/uploaded_file.rs	nyholm/psr7	src/UploadedFile.php	26c1581611614447a5ff753a450390a23f3e323e
 crates/psr7/src/uri.rs	nyholm/psr7	src/Uri.php	26c1581611614447a5ff753a450390a23f3e323e
+crates/psr7/src/zval_stream.rs	nyholm/psr7	src/Stream.php	26c1581611614447a5ff753a450390a23f3e323e
 crates/psr7/tests/factory/httplug_factory_test.rs	nyholm/psr7	tests/Factory/HttplugFactoryTest.php	26c1581611614447a5ff753a450390a23f3e323e
 crates/psr7/tests/factory/psr17_factory_test.rs	nyholm/psr7	tests/Factory/Psr17FactoryTest.php	26c1581611614447a5ff753a450390a23f3e323e
 crates/psr7/tests/request_test.rs	nyholm/psr7	tests/RequestTest.php	26c1581611614447a5ff753a450390a23f3e323e

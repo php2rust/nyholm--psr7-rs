@@ -9,8 +9,8 @@
 use std::fmt;
 use std::sync::{Arc, Weak};
 
-use php_value::url::{self, parse_url};
-use php_value::{PhpString, Thrown};
+use php2rs_compatibility_tools::value::url::{self, parse_url};
+use php2rs_compatibility_tools::value::{PhpString, Thrown};
 use psr_http_message::{Uri as PsrUri, UriInterface};
 
 use crate::exception;
@@ -340,7 +340,7 @@ impl UriInterface for Uri {
         Ok(Self::make(new))
     }
 
-    fn with_user_info(&self, user: &[u8], password: Option<&[u8]>) -> PsrUri {
+    fn with_user_info(&self, user: &[u8], password: Option<&[u8]>) -> Result<PsrUri, Thrown> {
         let mut info = encode_user_info(user);
         if let Some(password) = password.filter(|p| !p.is_empty()) {
             info.push(b':');
@@ -348,7 +348,7 @@ impl UriInterface for Uri {
         }
         let mut new = self.state.clone();
         new.user_info = info;
-        self.with_state(new)
+        Ok(self.with_state(new))
     }
 
     fn with_host(&self, host: &[u8]) -> Result<PsrUri, Thrown> {

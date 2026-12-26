@@ -12,10 +12,10 @@
 
 use std::sync::Arc;
 
-use nyholm_psr7::{Psr17Factory, Response, Stream};
-use php_value::object::StdClass;
-use php_value::stream::Resource;
-use php_value::{PhpArray, PhpString, Thrown, Value, php_array};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::stream::Resource;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value, php_array};
+use php2rs_nyholm_psr7::{Psr17Factory, Response, Stream};
 use psr_http_factory::StreamFactoryInterface;
 use psr_http_message::{
     HeaderValue, Headers, MessageInterface, ResponseInterface, Stream as PsrStream,
@@ -122,7 +122,7 @@ fn test_constructor_rejects_invalid_version(#[case] version: &str) {
 #[case::three_parts("1.1.1")]
 fn test_with_protocol_version_rejects_invalid_version(#[case] version: &str) {
     assert_throws(
-        new_response().try_with_protocol_version(version.as_bytes()),
+        new_response().with_protocol_version(version.as_bytes()),
         INVALID,
     );
 }
@@ -139,7 +139,7 @@ fn test_valid_versions(#[case] version: &str) {
                 .unwrap()
                 .get_protocol_version(),
             new_response()
-                .try_with_protocol_version(version.as_bytes())
+                .with_protocol_version(version.as_bytes())
                 .unwrap()
                 .get_protocol_version(),
         ),
@@ -194,7 +194,7 @@ fn test_default_constructor() {
     assert_eq!(r.get_protocol_version(), PhpString::from("1.1"));
     assert_eq!(r.get_reason_phrase(), PhpString::from("OK"));
     assert_eq!(r.get_headers(), Headers::new());
-    assert_eq!(r.get_body().to_php_string(), PhpString::from(""));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from(""));
 }
 
 #[test]
@@ -232,15 +232,17 @@ fn test_can_construct_with_status_code_and_empty_reason() {
 struct NeverToString(PsrStream);
 
 impl StreamInterface for NeverToString {
-    fn to_php_string(&self) -> PhpString {
+    fn to_php_string(&self) -> Result<PhpString, Thrown> {
         panic!("__toString() must not be called")
     }
-    fn close(&self) {}
+    fn close(&self) -> Result<(), Thrown> {
+        Ok(())
+    }
     fn detach(&self) -> Option<Resource> {
         None
     }
-    fn get_size(&self) -> Option<i64> {
-        None
+    fn get_size(&self) -> Result<Option<i64>, Thrown> {
+        Ok(None)
     }
     fn tell(&self) -> Result<i64, Thrown> {
         self.0.tell()
@@ -320,19 +322,22 @@ fn test_can_construct_with_headers_as_array() {
 #[test]
 fn test_can_construct_with_body() {
     let r = Response::new(200, &PhpArray::new(), Some("baz".into()), b"1.1", None).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("baz"));
+    assert_eq!(
+        r.get_body().to_php_string().unwrap(),
+        PhpString::from("baz")
+    );
 }
 
 #[test]
 fn test_null_body() {
     let r = Response::new(200, &PhpArray::new(), None, b"1.1", None).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from(""));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from(""));
 }
 
 #[test]
 fn test_falsey_body() {
     let r = Response::new(200, &PhpArray::new(), Some("0".into()), b"1.1", None).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("0"));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from("0"));
 }
 
 #[test]
@@ -376,21 +381,21 @@ fn test_with_status_code_and_reason() {
 
 #[test]
 fn test_with_protocol_version() {
-    let r = new_response().with_protocol_version(b"1000");
+    let r = new_response().with_protocol_version(b"1000").unwrap();
     assert_eq!(r.get_protocol_version(), PhpString::from("1000"));
 }
 
 #[test]
 fn test_same_instance_when_same_protocol() {
     let r = new_response();
-    assert_same_response(&r, &r.with_protocol_version(b"1.1"));
+    assert_same_response(&r, &r.with_protocol_version(b"1.1").unwrap());
 }
 
 #[test]
 fn test_with_body() {
-    let b = Psr17Factory.create_stream(b"0");
+    let b = Psr17Factory.create_stream(b"0").unwrap();
     let r = new_response().with_body(b).unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("0"));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from("0"));
 }
 
 #[test]

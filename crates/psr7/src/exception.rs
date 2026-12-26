@@ -2,7 +2,7 @@
 //!
 //! Upstream: none
 
-use php_value::{PhpString, Thrown};
+use php2rs_compatibility_tools::value::{PhpString, Thrown};
 
 /// `new \InvalidArgumentException($message)`.
 pub fn invalid_argument(message: impl Into<PhpString>) -> Thrown {

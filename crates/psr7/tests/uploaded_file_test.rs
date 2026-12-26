@@ -10,10 +10,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::{env, fs, process};
 
-use nyholm_psr7::{Psr17Factory, Stream, StreamOrFile, UploadedFile};
-use php_value::object::StdClass;
-use php_value::stream::{self, Resource};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value as php_value;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::stream::{self, Resource};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_nyholm_psr7::{Psr17Factory, Stream, StreamOrFile, UploadedFile};
 use psr_http_factory::StreamFactoryInterface;
 use psr_http_message::UploadedFileInterface;
 use rstest::rstest;
@@ -184,7 +185,7 @@ fn test_get_stream() {
 
     let stream = upload.get_stream().unwrap();
 
-    assert_eq!("Foobar\n", stream.to_php_string().to_string());
+    assert_eq!("Foobar\n", stream.to_php_string().unwrap().to_string());
 }
 
 #[test]
@@ -192,7 +193,7 @@ fn test_successful() {
     let stream = Stream::create("Foo bar!");
     let upload = UploadedFile::new(
         stream.clone().into(),
-        &stream.get_size().map_or(Value::Null, Value::Int),
+        &stream.get_size().unwrap().map_or(Value::Null, Value::Int),
         &Value::Int(0),
         &Value::from("filename.txt"),
         &Value::from("text/plain"),
@@ -204,10 +205,10 @@ fn test_successful() {
 
     assert_eq!(
         (
-            stream.get_size(),
+            stream.get_size().unwrap(),
             Some("filename.txt".into()),
             Some("text/plain".into()),
-            stream.to_php_string().to_string(),
+            stream.to_php_string().unwrap().to_string(),
         ),
         (
             upload.get_size(),
@@ -228,7 +229,7 @@ fn test_successful() {
 #[case::array(Value::Array(PhpArray::list([Value::from("filename")])))]
 #[case::object(std_object("filename"))]
 fn test_move_raises_exception_for_invalid_path(#[case] path: Value) {
-    let stream = Psr17Factory.create_stream(b"Foo bar!");
+    let stream = Psr17Factory.create_stream(b"Foo bar!").unwrap();
     let upload = UploadedFile::create(stream, 0, 0).unwrap();
 
     assert_message_contains(
@@ -240,7 +241,7 @@ fn test_move_raises_exception_for_invalid_path(#[case] path: Value) {
 
 #[test]
 fn test_move_cannot_be_called_more_than_once() {
-    let stream = Psr17Factory.create_stream(b"Foo bar!");
+    let stream = Psr17Factory.create_stream(b"Foo bar!").unwrap();
     let upload = UploadedFile::create(stream, 0, 0).unwrap();
     let to = TempFile::new("diac");
     upload.move_to_value(&to.value()).unwrap();
@@ -255,7 +256,7 @@ fn test_move_cannot_be_called_more_than_once() {
 
 #[test]
 fn test_cannot_retrieve_stream_after_move() {
-    let stream = Psr17Factory.create_stream(b"Foo bar!");
+    let stream = Psr17Factory.create_stream(b"Foo bar!").unwrap();
     let upload = UploadedFile::create(stream, 0, 0).unwrap();
     let to = TempFile::new("diac");
     upload.move_to_value(&to.value()).unwrap();

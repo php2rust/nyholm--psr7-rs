@@ -21,6 +21,9 @@ documented scope.
 
 An unofficial Rust port of [nyholm/psr7](https://github.com/Nyholm/psr7) 1.8.3, a small PSR-7 implementation with its PSR-17 factory, which symfony/http-client's `Psr18Client` and `HttplugClient` and their tests use. It builds on [php-fig--http-message-rs](https://github.com/php2rust/php-fig--http-message-rs) and [php-fig--http-factory-rs](https://github.com/php2rust/php-fig--http-factory-rs). The upstream revision is pinned in `parity/packages.tsv`; the [crate README](crates/psr7/README.md) lists its contract and status.
 
+The differences from PHP, with their reasons and tests, are in
+[docs/differences.md](docs/differences.md).
+
 ## Checks
 
 There is no hosted CI. Run every gate locally, from any directory:

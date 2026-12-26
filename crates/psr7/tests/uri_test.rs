@@ -11,8 +11,8 @@
 
 use std::sync::Arc;
 
-use nyholm_psr7::Uri;
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_nyholm_psr7::Uri;
 use psr_http_message::Uri as PsrUri;
 use rstest::rstest;
 
@@ -73,6 +73,7 @@ fn test_can_transform_and_retrieve_parts_individually() {
         .with_scheme(b"https")
         .unwrap()
         .with_user_info(b"user", Some(b"pass"))
+        .unwrap()
         .with_host(b"example.com")
         .unwrap()
         .with_port(Some(8080))
@@ -107,6 +108,7 @@ fn test_supports_url_encoded_values() {
         .with_scheme(b"https")
         .unwrap()
         .with_user_info(b"foo\\user%3D=", Some(b"pass%3D="))
+        .unwrap()
         .with_host(b"example.com")
         .unwrap()
         .with_port(Some(8080))
@@ -230,6 +232,7 @@ fn test_can_construct_falsey_uri_parts() {
         .with_scheme(b"0")
         .unwrap()
         .with_user_info(b"0", Some(b"0"))
+        .unwrap()
         .with_host(b"0")
         .unwrap()
         .with_path(b"/0")
@@ -322,7 +325,7 @@ fn test_port_can_be_removed() {
 
 #[test]
 fn test_authority_with_user_info_but_without_host() {
-    let u = empty().with_user_info(b"user", Some(b"pass"));
+    let u = empty().with_user_info(b"user", Some(b"pass")).unwrap();
     assert_eq!(u.get_user_info(), s("user:pass"));
     assert_eq!(u.get_authority(), s(""));
 }
@@ -458,7 +461,9 @@ fn test_immutability() {
     let uri = empty();
     let not_same = |other: &PsrUri| !Arc::ptr_eq(&uri, other);
     assert!(not_same(&uri.with_scheme(b"https").unwrap()));
-    assert!(not_same(&uri.with_user_info(b"user", Some(b"pass"))));
+    assert!(not_same(
+        &uri.with_user_info(b"user", Some(b"pass")).unwrap()
+    ));
     assert!(not_same(&uri.with_host(b"example.com").unwrap()));
     assert!(not_same(&uri.with_port(Some(8080)).unwrap()));
     assert!(not_same(&uri.with_path(b"/path/123").unwrap()));

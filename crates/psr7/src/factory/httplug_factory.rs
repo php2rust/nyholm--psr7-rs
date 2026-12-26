@@ -4,12 +4,15 @@
 //!
 //! php-http/message-factory has no port (upstream deprecated it), so the
 //! factory has the methods of its three interfaces but implements no
-//! trait. The `E_USER_DEPRECATED` notice upstream raises when the class
-//! loads is not raised: php-value's error handler has no such level.
+//! trait. PHP raises the `E_USER_DEPRECATED` notice when it loads the class;
+//! here the first method call of a thread does.
 //!
 //! Upstream: nyholm/psr7 src/Factory/HttplugFactory.php
 
-use php_value::{PhpArray, PhpString, Thrown};
+use std::cell::Cell;
+
+use php2rs_compatibility_tools::value::error_handler::{ErrorLevel, silence, trigger};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown};
 use psr_http_factory::UriArg;
 use psr_http_message::{Stream as PsrStream, Uri as PsrUri};
 
@@ -17,6 +20,19 @@ use crate::request::Request;
 use crate::response::Response;
 use crate::stream::{Stream, StreamBody};
 use crate::uri::Uri;
+
+thread_local! {
+    static LOADED: Cell<bool> = const { Cell::new(false) };
+}
+
+/// The notice that PHP raises when it loads the class: once for a thread.
+fn load_class() -> Result<(), Thrown> {
+    if LOADED.replace(true) {
+        return Ok(());
+    }
+    let message = "Class \"Nyholm\\Psr7\\Factory\\HttplugFactory\" is deprecated since version 1.8, use \"Nyholm\\Psr7\\Factory\\Psr17Factory\" instead.";
+    silence(|| trigger(ErrorLevel::UserDeprecated, message))
+}
 
 /// `Nyholm\Psr7\Factory\HttplugFactory`.
 #[derive(Debug, Clone, Copy, Default)]
@@ -37,6 +53,7 @@ impl HttplugFactory {
         body: Option<StreamBody>,
         protocol_version: &[u8],
     ) -> Result<Request, Thrown> {
+        load_class()?;
         Request::new(method, uri, headers, body, protocol_version)
     }
 
@@ -52,16 +69,20 @@ impl HttplugFactory {
         body: Option<StreamBody>,
         version: &[u8],
     ) -> Result<Response, Thrown> {
+        load_class()?;
         Response::new(status_code, headers, body, version, reason_phrase)
     }
 
     /// `createStream($body)`: `Stream::create($body ?? '')`.
-    pub fn create_stream(self, body: Option<StreamBody>) -> PsrStream {
-        Stream::create(body.unwrap_or_else(|| StreamBody::String(PhpString::default())))
+    pub fn create_stream(self, body: Option<StreamBody>) -> Result<PsrStream, Thrown> {
+        load_class()?;
+        let body = body.unwrap_or_else(|| StreamBody::String(PhpString::default()));
+        Ok(Stream::create(body))
     }
 
     /// `createUri($uri)`: a `UriInterface` as it is, else `new Uri($uri)`.
     pub fn create_uri(self, uri: UriArg) -> Result<PsrUri, Thrown> {
+        load_class()?;
         match uri {
             UriArg::Uri(uri) => Ok(uri),
             UriArg::String(uri) => Uri::new(uri.as_bytes()),

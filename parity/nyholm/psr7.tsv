@@ -98,14 +98,14 @@ tests/StreamTest.php	StreamTest::testCanDetachStream	ported	crates/psr7/tests/st
 tests/StreamTest.php	StreamTest::testChecksEof	ported	crates/psr7/tests/stream_test.rs::test_checks_eof
 tests/StreamTest.php	StreamTest::testCloseClearProperties	ported	crates/psr7/tests/stream_test.rs::test_close_clear_properties
 tests/StreamTest.php	StreamTest::testConstructorInitializesProperties	ported	crates/psr7/tests/stream_test.rs::test_constructor_initializes_properties
-tests/StreamTest.php	StreamTest::testConstructorSeekWithStringContent	n/a: a string of 200000+ bytes goes into the Nyholm-Psr7-Zval:// user stream wrapper; php-value has no user stream wrappers	
+tests/StreamTest.php	StreamTest::testConstructorSeekWithStringContent	ported	crates/psr7/tests/stream_test.rs::test_constructor_seek_with_string_content
 tests/StreamTest.php	StreamTest::testConvertsToString	ported	crates/psr7/tests/stream_test.rs::test_converts_to_string
 tests/StreamTest.php	StreamTest::testEnsuresSizeIsConsistent	ported	crates/psr7/tests/stream_test.rs::test_ensures_size_is_consistent
 tests/StreamTest.php	StreamTest::testGetSize	ported	crates/psr7/tests/stream_test.rs::test_get_size
 tests/StreamTest.php	StreamTest::testGetsContents	ported	crates/psr7/tests/stream_test.rs::test_gets_contents
 tests/StreamTest.php	StreamTest::testProvidesStreamPosition	ported	crates/psr7/tests/stream_test.rs::test_provides_stream_position
 tests/StreamTest.php	StreamTest::testStreamClosesHandleOnDestruct	ported	crates/psr7/tests/stream_test.rs::test_stream_closes_handle_on_destruct
-tests/StreamTest.php	StreamTest::testUnseekableStreamWrapper	n/a: user stream wrapper (stream_wrapper_register)	
+tests/StreamTest.php	StreamTest::testUnseekableStreamWrapper	ported	crates/psr7/tests/stream_test.rs::test_unseekable_stream_wrapper
 tests/UploadedFileTest.php	UploadedFileTest::testCannotRetrieveStreamAfterMove	ported	crates/psr7/tests/uploaded_file_test.rs::test_cannot_retrieve_stream_after_move
 tests/UploadedFileTest.php	UploadedFileTest::testConstructorDoesNotRaiseExceptionForInvalidStreamWhenErrorStatusPresent	ported	crates/psr7/tests/uploaded_file_test.rs::test_constructor_does_not_raise_exception_for_invalid_stream_when_error_status_present
 tests/UploadedFileTest.php	UploadedFileTest::testGetStream	ported	crates/psr7/tests/uploaded_file_test.rs::test_get_stream
