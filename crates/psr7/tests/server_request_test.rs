@@ -4,8 +4,8 @@
 
 use std::sync::Arc;
 
-use nyholm_psr7::{ServerRequest, UploadedFile};
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_nyholm_psr7::{ServerRequest, UploadedFile};
 use psr_http_message::{
     MessageInterface, RequestInterface, ServerRequestInterface, UploadedFile as PsrUploadedFile,
     UploadedFileEntry,
@@ -57,7 +57,7 @@ fn test_constructor_rejects_invalid_version() {
 #[test]
 fn test_with_protocol_version_rejects_invalid_version() {
     assert_throws(
-        request("/").try_with_protocol_version(b"1.1\n"),
+        request("/").with_protocol_version(b"1.1\n"),
         "InvalidArgumentException",
     );
 }
@@ -191,7 +191,9 @@ fn test_null_attribute() {
 
 #[test]
 fn server_request_keeps_the_message() {
-    let request = request("http://example.com/").with_protocol_version(b"1.0");
+    let request = request("http://example.com/")
+        .with_protocol_version(b"1.0")
+        .unwrap();
 
     assert_eq!(
         ("1.0".into(), "example.com".into(), "/".into()),

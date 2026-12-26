@@ -5,8 +5,8 @@
 
 use std::sync;
 
-use php_value::stream::{self, Resource};
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::stream::{self, Resource};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 use psr_http_factory::{
     RequestFactoryInterface, ResponseFactoryInterface, ServerRequestFactoryInterface,
     StreamFactoryInterface, UploadedFileFactoryInterface, UriArg, UriFactoryInterface,
@@ -44,31 +44,14 @@ impl ResponseFactoryInterface for Psr17Factory {
     /// `createResponse($code, $reasonPhrase)`: only a call without the
     /// reason phrase (`None`, `func_num_args() < 2`) gets the standard
     /// phrase. A code outside 100..599 is kept, as upstream keeps it.
-    fn create_response(&self, code: i64, reason_phrase: Option<&[u8]>) -> Response {
-        Response::new(code, &PhpArray::new(), None, b"1.1", reason_phrase).unwrap_or_else(|_| {
-            // Only an invalid reason phrase throws in PHP (a TypeError-free
-            // call cannot give an invalid version or headers here); keep the
-            // code with an empty phrase, as the trait cannot throw.
-            Response::new(code, &PhpArray::new(), None, b"1.1", Some(b""))
-                .unwrap_or_else(|_| Response::create())
-        })
-    }
-}
-
-impl Psr17Factory {
-    /// `createResponse()`, with the `InvalidArgumentException` of an
-    /// invalid reason phrase.
-    pub fn try_create_response(
-        code: i64,
-        reason_phrase: Option<&[u8]>,
-    ) -> Result<Response, Thrown> {
+    fn create_response(&self, code: i64, reason_phrase: Option<&[u8]>) -> Result<Response, Thrown> {
         Response::new(code, &PhpArray::new(), None, b"1.1", reason_phrase)
     }
 }
 
 impl StreamFactoryInterface for Psr17Factory {
-    fn create_stream(&self, content: &[u8]) -> PsrStream {
-        Stream::create(content)
+    fn create_stream(&self, content: &[u8]) -> Result<PsrStream, Thrown> {
+        Ok(Stream::create(content))
     }
 
     fn create_stream_from_file(&self, filename: &[u8], mode: &[u8]) -> Result<PsrStream, Thrown> {
@@ -97,8 +80,8 @@ impl StreamFactoryInterface for Psr17Factory {
         }
     }
 
-    fn create_stream_from_resource(&self, resource: Resource) -> PsrStream {
-        Stream::create(resource)
+    fn create_stream_from_resource(&self, resource: Resource) -> Result<PsrStream, Thrown> {
+        Ok(Stream::create(resource))
     }
 }
 
@@ -121,9 +104,11 @@ impl UploadedFileFactoryInterface for Psr17Factory {
         client_filename: Option<&[u8]>,
         client_media_type: Option<&[u8]>,
     ) -> Result<PsrUploadedFile, Thrown> {
-        let size = size
-            .or_else(|| stream.get_size())
-            .map_or(Value::Null, Value::Int);
+        let size = match size {
+            Some(size) => Some(size),
+            None => stream.get_size()?,
+        }
+        .map_or(Value::Null, Value::Int);
         let text = |s: Option<&[u8]>| s.map_or(Value::Null, |s| Value::String(s.into()));
         Ok(sync::Arc::new(UploadedFile::new(
             StreamOrFile::Stream(stream),

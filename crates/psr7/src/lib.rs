@@ -25,6 +25,7 @@ pub mod server_request;
 pub mod stream;
 pub mod uploaded_file;
 pub mod uri;
+mod zval_stream;
 
 pub use factory::httplug_factory::HttplugFactory;
 pub use factory::psr17_factory::Psr17Factory;

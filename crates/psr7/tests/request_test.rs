@@ -9,8 +9,8 @@
 
 use std::sync::Arc;
 
-use nyholm_psr7::{Request, Stream, Uri};
-use php_value::{PhpArray, PhpString, Thrown, Value, php_array};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value, php_array};
+use php2rs_nyholm_psr7::{Request, Stream, Uri};
 use psr_http_factory::UriArg;
 use psr_http_message::{Headers, MessageInterface, RequestInterface, Uri as PsrUri, UriInterface};
 use rstest::rstest;
@@ -108,8 +108,8 @@ impl UriInterface for HostMock {
     fn with_scheme(&self, _scheme: &[u8]) -> Result<PsrUri, Thrown> {
         Ok(Self::shared(self.host))
     }
-    fn with_user_info(&self, _user: &[u8], _password: Option<&[u8]>) -> PsrUri {
-        Self::shared(self.host)
+    fn with_user_info(&self, _user: &[u8], _password: Option<&[u8]>) -> Result<PsrUri, Thrown> {
+        Ok(Self::shared(self.host))
     }
     fn with_host(&self, _host: &[u8]) -> Result<PsrUri, Thrown> {
         Ok(Self::shared(self.host))
@@ -163,13 +163,16 @@ fn test_can_construct_with_body() {
         b"1.1",
     )
     .unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("baz"));
+    assert_eq!(
+        r.get_body().to_php_string().unwrap(),
+        PhpString::from("baz")
+    );
 }
 
 #[test]
 fn test_null_body() {
     let r = Request::new(b"GET", "/".into(), &PhpArray::new(), None, b"1.1").unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from(""));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from(""));
 }
 
 #[test]
@@ -182,7 +185,7 @@ fn test_falsey_body() {
         b"1.1",
     )
     .unwrap();
-    assert_eq!(r.get_body().to_php_string(), PhpString::from("0"));
+    assert_eq!(r.get_body().to_php_string().unwrap(), PhpString::from("0"));
 }
 
 #[test]
@@ -206,32 +209,32 @@ fn test_with_uri() {
     let r1 = request("GET", "/");
     let u1 = r1.get_uri();
     let u2 = uri("http://www.example.com");
-    let r2 = r1.with_uri(Arc::clone(&u2), false);
+    let r2 = r1.with_uri(Arc::clone(&u2), false).unwrap();
     assert!(!Arc::ptr_eq(&r1.get_uri(), &r2.get_uri()));
     assert!(Arc::ptr_eq(&u2, &r2.get_uri()));
     assert!(Arc::ptr_eq(&u1, &r1.get_uri()));
 
     let r3 = request("GET", "/");
     let u3 = r3.get_uri();
-    let r4 = r3.with_uri(u3, false);
+    let r4 = r3.with_uri(u3, false).unwrap();
     assert_same_request(&r3, &r4);
 
     let u4 = uri("/");
-    let r5 = r3.with_uri(u4, false);
+    let r5 = r3.with_uri(u4, false).unwrap();
     assert!(!Arc::ptr_eq(&r3.get_uri(), &r5.get_uri()));
 }
 
 #[test]
 fn test_same_instance_when_same_uri() {
     let r1 = request("GET", "http://foo.com");
-    let r2 = r1.with_uri(r1.get_uri(), false);
+    let r2 = r1.with_uri(r1.get_uri(), false).unwrap();
     assert_same_request(&r1, &r2);
 }
 
 #[test]
 fn test_with_request_target() {
     let r1 = request("GET", "/");
-    let r2 = r1.with_request_target(b"*");
+    let r2 = r1.with_request_target(b"*").unwrap();
     assert_eq!(r2.get_request_target(), PhpString::from("*"));
     assert_eq!(r1.get_request_target(), PhpString::from("/"));
 }
@@ -239,7 +242,7 @@ fn test_with_request_target() {
 #[test]
 fn test_with_invalid_request_target() {
     let r = request("GET", "/");
-    assert_throws(r.try_with_request_target(b"foo bar"), INVALID);
+    assert_throws(r.with_request_target(b"foo bar"), INVALID);
 }
 
 #[test]
@@ -256,7 +259,7 @@ fn test_get_request_target() {
 fn test_request_target_does_not_allow_spaces() {
     let r1 = request("GET", "/");
     assert_thrown(
-        r1.try_with_request_target(b"/foo bar"),
+        r1.with_request_target(b"/foo bar"),
         INVALID,
         "Invalid request target provided; cannot contain whitespace",
     );
@@ -316,7 +319,7 @@ fn test_host_is_not_overwritten_when_preserving_host() {
         &php_array!["Host" => "a.com"],
     );
     assert_eq!(r.get_headers(), headers(&[("Host", &["a.com"])]));
-    let r2 = r.with_uri(uri("http://www.foo.com/bar"), true);
+    let r2 = r.with_uri(uri("http://www.foo.com/bar"), true).unwrap();
     assert_eq!(r2.get_header_line(b"Host"), PhpString::from("a.com"));
 }
 
@@ -324,7 +327,7 @@ fn test_host_is_not_overwritten_when_preserving_host() {
 fn test_overrides_host_with_uri() {
     let r = request("GET", "http://foo.com/baz?bar=bam");
     assert_eq!(r.get_headers(), headers(&[("Host", &["foo.com"])]));
-    let r2 = r.with_uri(uri("http://www.baz.com/bar"), false);
+    let r2 = r.with_uri(uri("http://www.baz.com/bar"), false).unwrap();
     assert_eq!(r2.get_header_line(b"Host"), PhpString::from("www.baz.com"));
 }
 
@@ -413,7 +416,7 @@ fn test_adds_port_to_header() {
 #[test]
 fn test_adds_port_to_header_and_replace_previous_port() {
     let r = request("GET", "http://foo.com:8124/bar");
-    let r = r.with_uri(uri("http://foo.com:8125/bar"), false);
+    let r = r.with_uri(uri("http://foo.com:8125/bar"), false).unwrap();
     assert_eq!(r.get_header_line(b"host"), PhpString::from("foo.com:8125"));
 }
 
@@ -439,7 +442,7 @@ fn test_update_host_from_uri() {
     let request_ = request("GET", "/");
     let request_ = request_.with_uri(uri("https://nyholm.tech"), false);
     assert_eq!(
-        request_.get_header_line(b"Host"),
+        request_.unwrap().get_header_line(b"Host"),
         PhpString::from("nyholm.tech")
     );
 
@@ -450,19 +453,23 @@ fn test_update_host_from_uri() {
     );
     let request_ = request_.with_uri(uri("https://nyholm.tech"), false);
     assert_eq!(
-        request_.get_header_line(b"Host"),
+        request_.unwrap().get_header_line(b"Host"),
         PhpString::from("nyholm.tech")
     );
 
     let request_ = request("GET", "/");
-    let request_ = request_.with_uri(uri("https://nyholm.tech:8080"), false);
+    let request_ = request_
+        .with_uri(uri("https://nyholm.tech:8080"), false)
+        .unwrap();
     assert_eq!(
         request_.get_header_line(b"Host"),
         PhpString::from("nyholm.tech:8080")
     );
 
     let request_ = request("GET", "/");
-    let request_ = request_.with_uri(uri("https://nyholm.tech:443"), false);
+    let request_ = request_
+        .with_uri(uri("https://nyholm.tech:443"), false)
+        .unwrap();
     assert_eq!(
         request_.get_header_line(b"Host"),
         PhpString::from("nyholm.tech")
@@ -587,7 +594,7 @@ fn test_constructor_rejects_invalid_version(#[case] version: &str) {
 #[case::three_parts("1.1.1")]
 fn test_with_protocol_version_rejects_invalid_version(#[case] version: &str) {
     assert_throws(
-        request("GET", "/").try_with_protocol_version(version.as_bytes()),
+        request("GET", "/").with_protocol_version(version.as_bytes()),
         INVALID,
     );
 }
@@ -601,7 +608,7 @@ fn test_constructor_rejects_invalid_uri_host() {
 #[test]
 fn test_with_uri_rejects_invalid_host() {
     let uri = HostMock::shared(b"example.com\n");
-    assert_throws(request("GET", "/").try_with_uri(uri, false), INVALID);
+    assert_throws(request("GET", "/").with_uri(uri, false), INVALID);
 }
 
 #[test]

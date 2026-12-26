@@ -1,15 +1,10 @@
 //! Port of Request.php and RequestTrait.php: an outgoing request.
 //!
-//! The PSR-7 trait methods cannot throw where upstream throws (an invalid
-//! request target or protocol version, or a `Host` header that the new
-//! URI makes invalid); there, the inherent `try_*` methods give the
-//! exception, and the trait methods keep the request unchanged.
-//!
 //! Upstream: nyholm/psr7 src/Request.php src/RequestTrait.php
 
 use std::ptr;
 
-use php_value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
 use psr_http_factory::UriArg;
 use psr_http_message::{
     HeaderValue, Headers, MessageInterface, RequestInterface, Stream as PsrStream, Uri as PsrUri,
@@ -111,46 +106,6 @@ impl Request {
         self.message.set_host_header(&host)
     }
 
-    /// `withRequestTarget()`, with its exception for a target with white
-    /// space.
-    pub fn try_with_request_target(&self, request_target: &[u8]) -> Result<Self, Thrown> {
-        if request_target
-            .iter()
-            .any(|b| b.is_ascii_whitespace() || *b == 0x0b)
-        {
-            return Err(exception::invalid_argument(
-                "Invalid request target provided; cannot contain whitespace",
-            ));
-        }
-        Ok(Self {
-            request_target: Some(request_target.into()),
-            ..self.clone()
-        })
-    }
-
-    /// `withProtocolVersion()`, with its exception for an invalid version.
-    pub fn try_with_protocol_version(&self, version: &[u8]) -> Result<Self, Thrown> {
-        Ok(self
-            .message
-            .with_protocol_version(version)?
-            .map_or_else(|| self.clone(), |message| self.with_message(message)))
-    }
-
-    /// `withUri()`, with the exception of an invalid `Host` header.
-    pub fn try_with_uri(&self, uri: PsrUri, preserve_host: bool) -> Result<Self, Thrown> {
-        if ptr::addr_eq(&raw const *uri, &raw const *self.uri) {
-            return Ok(self.clone());
-        }
-        let mut new = Self {
-            uri,
-            ..self.clone()
-        };
-        if !preserve_host || !self.message.has_header(b"Host") {
-            new.update_host_from_uri()?;
-        }
-        Ok(new)
-    }
-
     /// `withHeader($header, $value)` with any PHP value (a number is a
     /// string there).
     pub fn try_with_header(&self, name: &[u8], value: &Value) -> Result<Self, Thrown> {
@@ -168,9 +123,11 @@ impl MessageInterface for Request {
         self.message.protocol_version()
     }
 
-    fn with_protocol_version(&self, version: &[u8]) -> Self {
-        self.try_with_protocol_version(version)
-            .unwrap_or_else(|_| self.clone())
+    fn with_protocol_version(&self, version: &[u8]) -> Result<Self, Thrown> {
+        Ok(self
+            .message
+            .with_protocol_version(version)?
+            .map_or_else(|| self.clone(), |message| self.with_message(message)))
     }
 
     fn get_headers(&self) -> Headers {
@@ -232,9 +189,19 @@ impl RequestInterface for Request {
         target.into()
     }
 
-    fn with_request_target(&self, request_target: &[u8]) -> Self {
-        self.try_with_request_target(request_target)
-            .unwrap_or_else(|_| self.clone())
+    fn with_request_target(&self, request_target: &[u8]) -> Result<Self, Thrown> {
+        if request_target
+            .iter()
+            .any(|b| b.is_ascii_whitespace() || *b == 0x0b)
+        {
+            return Err(exception::invalid_argument(
+                "Invalid request target provided; cannot contain whitespace",
+            ));
+        }
+        Ok(Self {
+            request_target: Some(request_target.into()),
+            ..self.clone()
+        })
     }
 
     fn get_method(&self) -> PhpString {
@@ -253,8 +220,17 @@ impl RequestInterface for Request {
         self.uri.clone()
     }
 
-    fn with_uri(&self, uri: PsrUri, preserve_host: bool) -> Self {
-        self.try_with_uri(uri, preserve_host)
-            .unwrap_or_else(|_| self.clone())
+    fn with_uri(&self, uri: PsrUri, preserve_host: bool) -> Result<Self, Thrown> {
+        if ptr::addr_eq(&raw const *uri, &raw const *self.uri) {
+            return Ok(self.clone());
+        }
+        let mut new = Self {
+            uri,
+            ..self.clone()
+        };
+        if !preserve_host || !self.message.has_header(b"Host") {
+            new.update_host_from_uri()?;
+        }
+        Ok(new)
     }
 }

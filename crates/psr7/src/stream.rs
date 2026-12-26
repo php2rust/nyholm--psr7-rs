@@ -1,27 +1,24 @@
 //! Port of Stream.php and StreamTrait.php: a PSR-7 stream over a PHP
 //! stream resource.
 //!
-//! The resource is a php-value [`Resource`]. PHP's `fstat()` size is the
-//! end offset of the stream, found by seeking (php-value streams are
-//! memory, temp, data and file streams, which all seek); the position and
-//! end-of-file state are put back afterwards.
-//!
-//! `Stream::create()` puts a string of 200000 bytes or more in a stream of
-//! a private `Nyholm-Psr7-Zval://` wrapper, which avoids a copy in PHP.
-//! php-value has no user stream wrappers, so such a string goes into
-//! `php://memory` too: the data and the behavior are the same, only
-//! `getMetadata()` names the memory stream.
+//! The resource is a php-value [`Resource`]. The size is `fstat()`'s, or for
+//! a stream of another crate that has no `fstat()` the end offset, found by
+//! seeking.
 //!
 //! Upstream: nyholm/psr7 src/Stream.php src/StreamTrait.php
 
 use std::sync::{Arc, Mutex};
 
-use php_value::stream::{self, Resource};
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::stream::{self, Resource};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
 use psr_http_message::{Stream as PsrStream, StreamInterface, Whence};
 
 use crate::exception;
 use crate::lock::lock;
+use crate::zval_stream::open_zval_stream;
+
+/// The length from which a string gets a stream of its own.
+const ZVAL_LENGTH: usize = 200_000;
 
 /// `READ_WRITE_HASH['read']`: the modes a stream can be read in.
 const READ_MODES: &[&[u8]] = &[
@@ -167,13 +164,18 @@ impl Stream {
     }
 
     /// `Stream::create($body)`: a stream given back as it is, a string in
-    /// a new `php://memory` stream (at position 0) or a resource in a new
-    /// `Stream`.
+    /// a new `php://memory` stream (at position 0), a long one in a stream
+    /// of its own, or a resource in a new `Stream`.
     pub fn create(body: impl Into<StreamBody>) -> PsrStream {
         match body.into() {
             StreamBody::Stream(stream) => stream,
             StreamBody::Resource(resource) => Self::new(resource),
-            StreamBody::String(body) => Self::new(memory_stream(body.as_bytes())),
+            StreamBody::String(body) => {
+                let zval = (body.as_bytes().len() >= ZVAL_LENGTH)
+                    .then(|| open_zval_stream(body.clone()))
+                    .flatten();
+                Self::new(zval.unwrap_or_else(|| memory_stream(body.as_bytes())))
+            }
         }
     }
 
@@ -199,17 +201,6 @@ impl Stream {
             _ => None,
         }
     }
-
-    /// `__toString()`, with the exception it throws (PHP 7.4 and later let
-    /// it out); the PSR trait's
-    /// [`to_php_string`](StreamInterface::to_php_string) gives an empty
-    /// string then.
-    pub fn try_to_string(&self) -> Result<PhpString, Thrown> {
-        if self.is_seekable() {
-            self.seek(0, Whence::Set)?;
-        }
-        self.get_contents()
-    }
 }
 
 /// `fopen('php://memory', 'r+')`, `fwrite()` and `fseek(0)`.
@@ -227,13 +218,25 @@ fn memory_stream(bytes: &[u8]) -> Resource {
 impl Drop for Stream {
     /// `__destruct()`: closes the resource.
     fn drop(&mut self) {
-        self.close();
+        let _ = self.close();
     }
 }
 
-/// `fstat($stream)['size']`: the end offset; the position and end-of-file
-/// state are kept.
-fn fstat_size(resource: &Resource) -> Option<i64> {
+/// `fstat($stream)['size']`.
+fn fstat_size(resource: &Resource) -> Result<Option<i64>, Thrown> {
+    match stream::fstat(resource) {
+        Ok(stat) => Ok(stat.and_then(|stat| match stat.get(&Key::from("size")) {
+            Some(Value::Int(size)) => Some(*size),
+            _ => None,
+        })),
+        // A stream of another crate without `fstat()`.
+        Err(e) if e.class == "LogicException" => Ok(end_offset(resource)),
+        Err(e) => Err(e),
+    }
+}
+
+/// The end offset; the position and end-of-file state are kept.
+fn end_offset(resource: &Resource) -> Option<i64> {
     let position = stream::ftell(resource).ok()??;
     let eof = stream::feof(resource).ok()?;
     if stream::fseek(resource, 0, 2).ok()? != 0 {
@@ -251,20 +254,24 @@ fn fstat_size(resource: &Resource) -> Option<i64> {
 
 impl StreamInterface for Stream {
     /// `__toString()`: the whole stream from the start (from the current
-    /// position when it cannot seek). The PSR trait returns a string, so a
-    /// failure gives nothing.
-    fn to_php_string(&self) -> PhpString {
-        self.try_to_string().unwrap_or_default()
+    /// position when it cannot seek), or what seeking or reading throws:
+    /// PHP 7.4 and later let the exception out.
+    fn to_php_string(&self) -> Result<PhpString, Thrown> {
+        if self.is_seekable() {
+            self.seek(0, Whence::Set)?;
+        }
+        self.get_contents()
     }
 
-    fn close(&self) {
+    fn close(&self) -> Result<(), Thrown> {
         let resource = lock(&self.state).stream.clone();
         if let Some(resource) = resource {
             if resource.is_open() {
-                let _ = stream::fclose(&resource);
+                stream::fclose(&resource)?;
             }
             self.detach();
         }
+        Ok(())
     }
 
     fn detach(&self) -> Option<Resource> {
@@ -280,19 +287,31 @@ impl StreamInterface for Stream {
         result
     }
 
-    fn get_size(&self) -> Option<i64> {
+    /// A copy holds the same resource.
+    fn detach_clone(&self) -> Result<Option<Resource>, Thrown> {
+        Ok(lock(&self.state).stream.clone())
+    }
+
+    fn get_size(&self) -> Result<Option<i64>, Thrown> {
         let resource = {
             let state = lock(&self.state);
             if state.size.is_some() {
-                return state.size;
+                return Ok(state.size);
             }
-            state.stream.clone()?
+            let resource = state.stream.clone();
+            drop(state);
+            let Some(resource) = resource else {
+                return Ok(None);
+            };
+            resource
         };
         // `clearstatcache(true, $uri)`: php-value keeps no stat cache.
         let _ = self.uri();
         let size = fstat_size(&resource)?;
-        lock(&self.state).size = Some(size);
-        Some(size)
+        if size.is_some() {
+            lock(&self.state).size = size;
+        }
+        Ok(size)
     }
 
     fn tell(&self) -> Result<i64, Thrown> {
