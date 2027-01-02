@@ -117,7 +117,8 @@ struct State {
     size: Option<i64>,
 }
 
-/// `Nyholm\Psr7\Stream`.
+/// `Nyholm\Psr7\Stream`: the body of a message, over a string or a PHP stream
+/// resource.
 pub struct Stream {
     state: Mutex<State>,
 }

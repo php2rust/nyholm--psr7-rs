@@ -1,11 +1,30 @@
-//! Port of nyholm/psr7: a small, strict PSR-7 implementation (requests,
-//! server requests, responses, streams, uploaded files and URIs) and its
-//! PSR-17 factory, and the deprecated `HttplugFactory`.
+//! An unofficial Rust port of [nyholm/psr7](https://github.com/Nyholm/psr7)
+//! 1.8.3: small, strict PSR-7 HTTP messages and their PSR-17 factory.
+//!
+//! ```
+//! # use psr_http_message as php2rs_php_fig_http_message;
+//! use php2rs_nyholm_psr7::Request;
+//! use php2rs_php_fig_http_message::{MessageInterface, RequestInterface};
+//!
+//! let request = Request::create(b"GET", "https://example.com/search?q=rust")?;
+//! assert_eq!(request.get_header_line(b"host"), "example.com");
+//! assert_eq!(request.get_request_target(), "/search?q=rust");
+//!
+//! // A `with*()` method gives a changed copy.
+//! let post = request.with_method(b"POST")?;
+//! assert_eq!(post.get_method(), "POST");
+//! assert_eq!(request.get_method(), "GET");
+//! # Ok::<(), php2rs_compatibility_tools::value::Thrown>(())
+//! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/nyholm--psr7-rs/blob/main/docs/differences.md
 //!
 //! PHP strings are bytes; requests and responses are values whose
 //! `with*()` methods return a copy, and streams and URIs are the shared
-//! handles of psr-http-message ([`psr_http_message::Stream`],
-//! [`psr_http_message::Uri`]), so `===` on them is `Arc::ptr_eq`. A
+//! handles of php2rs-php-fig-http-message ([`Stream`](psr_http_message::Stream),
+//! [`Uri`](psr_http_message::Uri)), so `===` on them is `Arc::ptr_eq`. A
 //! `with*()` method that upstream answers with `$this` when nothing
 //! changes gives the same handle back.
 //!

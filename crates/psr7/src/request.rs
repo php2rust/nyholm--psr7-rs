@@ -15,7 +15,8 @@ use crate::message_trait::{self, MessageState, header_value_to_value};
 use crate::stream::{Stream, StreamBody};
 use crate::uri::Uri;
 
-/// `Nyholm\Psr7\Request`.
+/// `Nyholm\Psr7\Request`: a PSR-7 request. Its `with*()` methods give a changed
+/// copy.
 #[derive(Clone)]
 #[expect(
     clippy::struct_field_names,

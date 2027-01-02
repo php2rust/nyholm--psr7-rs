@@ -21,7 +21,8 @@ use crate::stream::Stream;
 use crate::uploaded_file::{StreamOrFile, UploadedFile};
 use crate::uri::Uri;
 
-/// `Nyholm\Psr7\Factory\Psr17Factory`.
+/// `Nyholm\Psr7\Factory\Psr17Factory`: makes all the PSR-7 objects of this
+/// crate.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Psr17Factory;
 

@@ -57,7 +57,7 @@ impl From<Resource> for StreamOrFile {
     }
 }
 
-/// `Nyholm\Psr7\UploadedFile`.
+/// `Nyholm\Psr7\UploadedFile`: a file of a form, which can be moved one time.
 pub struct UploadedFile {
     client_filename: Option<PhpString>,
     client_media_type: Option<PhpString>,

@@ -4,12 +4,38 @@
 
 _php2rust is an independent project. It is not affiliated with, or endorsed by, the authors of the original PHP software._
 
-# nyholm/psr7
+# php2rs-nyholm-psr7
 
-A port of `nyholm/psr7` 1.8.3 (`26c15816`), the
-PSR-7 implementation symfony/http-client's Psr18Client tests and
-symfony/psr-http-message-bridge use. MIT;
-nyholm/psr7 copyright Tobias Nyholm. Unofficial.
+An unofficial Rust port of [nyholm/psr7](https://github.com/Nyholm/psr7)
+1.8.3: small, strict PSR-7 HTTP messages and their PSR-17 factory.
+
+[Documentation](https://docs.rs/php2rs-nyholm-psr7) ·
+[Source](https://github.com/php2rust/nyholm--psr7-rs/tree/main/crates/psr7) ·
+[Original PHP package](https://github.com/Nyholm/psr7)
+
+```toml
+[dependencies]
+php2rs-nyholm-psr7 = "0.1.0"
+php2rs-php-fig-http-message = "0.1.0"
+```
+
+```rust
+use php2rs_nyholm_psr7::Request;
+use php2rs_php_fig_http_message::{MessageInterface, RequestInterface};
+
+let request = Request::create(b"GET", "https://example.com/search?q=rust")?;
+assert_eq!(request.get_header_line(b"host"), "example.com");
+assert_eq!(request.get_request_target(), "/search?q=rust");
+
+// A `with*()` method gives a changed copy.
+let post = request.with_method(b"POST")?;
+assert_eq!(post.get_method(), "POST");
+assert_eq!(request.get_method(), "GET");
+```
+
+Not affiliated with or endorsed by the nyholm/psr7 project. MIT, as the
+original: see LICENSE and LICENSE-UPSTREAM for the licenses and copyright
+notices.
 
 ## Status
 
