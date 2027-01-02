@@ -34,7 +34,8 @@ fn load_class() -> Result<(), Thrown> {
     silence(|| trigger(ErrorLevel::UserDeprecated, message))
 }
 
-/// `Nyholm\Psr7\Factory\HttplugFactory`.
+/// `Nyholm\Psr7\Factory\HttplugFactory`: deprecated; use
+/// [`Psr17Factory`](crate::Psr17Factory).
 #[derive(Debug, Clone, Copy, Default)]
 pub struct HttplugFactory;
 

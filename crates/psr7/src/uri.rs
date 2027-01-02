@@ -141,7 +141,7 @@ impl State {
     }
 }
 
-/// `Nyholm\Psr7\Uri`.
+/// `Nyholm\Psr7\Uri`: a URI whose parts are percent-encoded when necessary.
 pub struct Uri {
     this: Weak<Self>,
     state: State,

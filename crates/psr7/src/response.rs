@@ -88,7 +88,8 @@ fn assert_reason_phrase(reason_phrase: &[u8]) -> Result<(), Thrown> {
     ))
 }
 
-/// `Nyholm\Psr7\Response`.
+/// `Nyholm\Psr7\Response`: a PSR-7 response. Its `with*()` methods give a
+/// changed copy.
 #[derive(Clone)]
 pub struct Response {
     message: MessageState,

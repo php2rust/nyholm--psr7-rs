@@ -18,7 +18,8 @@ use crate::exception;
 use crate::request::Request;
 use crate::stream::StreamBody;
 
-/// `Nyholm\Psr7\ServerRequest`.
+/// `Nyholm\Psr7\ServerRequest`: a request as a server gets it, with cookies,
+/// query, body and uploaded files.
 #[derive(Clone)]
 pub struct ServerRequest {
     request: Request,
